@@ -1124,16 +1124,16 @@
         },
         {
             "name": "delboy1978uk/bone-user",
-            "version": "v2.5.14",
+            "version": "v2.5.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/delboy1978uk/bone-user.git",
-                "reference": "a9c90d4cc65e395b652e13178a9b7d69c6539d0d"
+                "reference": "148861a45fef0e9e174a2818cce0138f9cec600d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/delboy1978uk/bone-user/zipball/a9c90d4cc65e395b652e13178a9b7d69c6539d0d",
-                "reference": "a9c90d4cc65e395b652e13178a9b7d69c6539d0d",
+                "url": "https://api.github.com/repos/delboy1978uk/bone-user/zipball/148861a45fef0e9e174a2818cce0138f9cec600d",
+                "reference": "148861a45fef0e9e174a2818cce0138f9cec600d",
                 "shasum": ""
             },
             "require": {
@@ -1171,9 +1171,9 @@
             "description": "Integration of delboy1978uk/user for Bone Framework",
             "support": {
                 "issues": "https://github.com/delboy1978uk/bone-user/issues",
-                "source": "https://github.com/delboy1978uk/bone-user/tree/v2.5.14"
+                "source": "https://github.com/delboy1978uk/bone-user/tree/v2.5.15"
             },
-            "time": "2025-11-04T14:33:18+00:00"
+            "time": "2025-12-20T20:23:06+00:00"
         },
         {
             "name": "delboy1978uk/bone-user-api",
