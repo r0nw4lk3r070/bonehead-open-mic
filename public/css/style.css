@@ -117,3 +117,7 @@ a.nav-link.dropdown-toggle.avatar {
 .login-logo > img {
   height: 90px;
 }
+
+form#profile label {
+  color: whitesmoke;
+}

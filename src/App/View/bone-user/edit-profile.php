@@ -6,7 +6,7 @@ use Del\Icon;
 $p = $person;
 ?>
 <div class="content-header">
-    <div class="container-fluid">
+    <div class="container">
         <div class="row mb-2">
 
             <div class="col-sm-6">
@@ -14,11 +14,6 @@ $p = $person;
             </div>
 
             <div class="col-sm-6">
-                <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="/">Home</a></li>
-                    <li class="breadcrumb-item"><a href="/user">User</a></li>
-                    <li class="breadcrumb-item active"><?= $this->t('editprofile.h1', 'user') ?></li>
-                </ol>
             </div>
 
         </div>
@@ -117,9 +112,9 @@ $p = $person;
 
                 </form>
                 <?= $form ?>
-                <a id="home-button" href="/" class="btn btn-lg btn-success <?= ($p->getImage() && $p->getAka())
+                <a id="home-button" href="/user/home" class="btn btn-success <?= ($p->getImage() && $p->getAka())
                     ? null : 'disabled'; ?> pull-right"><?= $this->t('home', 'user') ?></a>
-
+                <br />
             </div>
         </div>
     </div>

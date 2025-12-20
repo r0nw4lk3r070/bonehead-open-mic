@@ -2,7 +2,7 @@
 /** @var \Del\Entity\UserInterface $user */
 $name = $user->getPerson()->getFirstname() ?: $user->getEmail()
 ?>
-<div class="container-fluid">
+<div class="container">
     <div class="content-header">
         <div class="container-fluid">
             <div class="row mb-2">
