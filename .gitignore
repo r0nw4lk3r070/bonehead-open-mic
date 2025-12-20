@@ -11,4 +11,5 @@ error_log
 vendor/*
 c3tmp/*
 tests/_output/*
-
+public/docs
+public/bone-user
