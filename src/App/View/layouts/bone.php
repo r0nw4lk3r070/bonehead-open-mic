@@ -11,8 +11,21 @@ use Del\Icon;
     <meta charset="utf-8" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="" />
-    <meta name="author" content="" />
+
+    <!-- Basic Open Graph tags (required for most platforms) -->
+    <meta property="og:title" content="Open Mic" />
+    <meta property="og:description" content="Find open mics in your area" />
+    <meta property="og:image" content="https://openmic.mcleandigital.co.uk/img/background.jpg" />
+    <meta property="og:url" content="https://openmic.mcleandigital.co.uk" />
+    <meta property="og:type" content="website" /> <!-- Or "article" for blog posts -->
+
+    <!-- Optional but recommended for better X/Twitter support -->
+    <meta name="twitter:card" content="summary_large_image" /> <!-- Use "summary" for smaller card -->
+
+    <!-- Standard HTML tags (used as fallbacks if OG missing) -->
+    <title>Open Mic</title>
+    <meta name="description" content="The Open Mic App" />
+    <meta name="author" content="delboy1978uk" />
 
     <link rel="apple-touch-icon" sizes="120x120" href="/img/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/favicon-32x32.png">
@@ -21,8 +34,6 @@ use Del\Icon;
     <link rel="shortcut icon" href="/favicon.ico">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="theme-color" content="#ffffff">
-
-    <title><?= isset($config) ? $this->e($config->getTitle()) : 'Bone Framework';?></title>
 
     <!-- Bootstrap Core CSS -->
     <?= Cdn::bootstrapCssLink() ;?>
