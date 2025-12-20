@@ -1,0 +1,60 @@
+{
+  "name": "boneframework/bone-native-backend-api",
+  "description": "A pre-configured Bone Framefork OAuth2 API for use with Bone Native",
+  "type": "project",
+  "authors": [
+    {
+      "name": "Derek Stephen McLean",
+      "email": "delboy1978uk@gmail.com",
+      "role": "developer"
+    }
+  ],
+  "keywords": [
+    "bone",
+    "framework",
+    "api",
+    "native",
+    "ios",
+    "android",
+    "oauth2"
+  ],
+  "homepage": "https://github.com/boneframework/bone-native-backend-api",
+  "license": "MIT",
+  "require": {
+    "php": "^8.1",
+    "ext-fileinfo": "*",
+    "ext-intl": "*",
+    "ext-json": "*",
+    "ext-pdo": "*",
+    "boneframework/bone": "^3.12",
+    "delboy1978uk/cdn": "^2.1",
+    "delboy1978uk/image": "^v2.6",
+    "delboy1978uk/bone-mail": "^1.3",
+    "delboy1978uk/bone-doctrine": "^2.14",
+    "delboy1978uk/bone-paseto": "^1.1",
+    "delboy1978uk/bone-user": "^2.5",
+    "delboy1978uk/bone-oauth2": "^1.9",
+    "delboy1978uk/bone-open-api": "^2.0",
+    "delboy1978uk/bone-user-api": "^1.7",
+    "delboy1978uk/bone-settings": "^1.3",
+    "delboy1978uk/bone-push-notifications": "^1.1",
+    "alymosul/exponent-server-sdk-php": "^1.3"
+  },
+  "require-dev": {
+    "roave/security-advisories": "dev-latest",
+    "delboy1978uk/dev-tools": "^1.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "Bone\\App\\": "src/App/",
+      "Tests\\": "tests/",
+      "Fixtures\\": "data/fixtures/"
+    },
+    "classmap": ["data/proxies/"]
+  },
+  "config": {
+    "allow-plugins": {
+      "phpro/grumphp": false
+    }
+  }
+}
