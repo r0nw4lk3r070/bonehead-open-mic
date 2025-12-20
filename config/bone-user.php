@@ -9,7 +9,7 @@ return [
     'bone-user' => [
 //        'loginRedirectRoute' => '/admin',
         'enableRegistration' => true,
-        'requireProfile' => false,
+        'requireProfile' => true,
         'rememberMeCookie' => false,
     ],
 ];
