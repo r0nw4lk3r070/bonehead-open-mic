@@ -79,7 +79,7 @@ use Del\Icon;
 <footer class="footer mt-auto py-3 bg-dark text-muted">
     <div class="container">
         <p>© 2025 <?= date('Y') > 2025 ? ' - ' . date('Y') : '' ?> delboy1978uk | <?= Icon::GLOBE ?>
-            <a target="_blank" href="//open-mic.docker">https://open-mic.docker</a> |
+            <a target="_blank" href="//openmic.mcleandigital.co.uk">https://openmic.mcleandigital.co.uk</a> |
             <?= Icon::CERTIFICATE ?> All rights reserved</p>
     </div>
 </footer>
