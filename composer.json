@@ -42,7 +42,8 @@
   },
   "require-dev": {
     "roave/security-advisories": "dev-latest",
-    "delboy1978uk/dev-tools": "^1.1"
+    "delboy1978uk/dev-tools": "^1.1",
+    "boneframework/generator": "dev-master"
   },
   "autoload": {
     "psr-4": {
