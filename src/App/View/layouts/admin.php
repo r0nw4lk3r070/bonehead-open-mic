@@ -41,46 +41,51 @@ $image = $person->getImage() ? new Image('data/uploads/' . $person->getImage()) 
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark box-shadow" id="mainNav">
         <div class="container">
             <strong>
-                <a class="navbar-brand js-scroll-trigger" href="/">
+                <a class="navbar-brand js-scroll-trigger" href="/user/home">
                     <img src="/img/mic_only_sm.png" alt=""/>&nbsp;
                     Open Mic
                 </a>
             </strong>
+
             <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
                 <i class="fa fa-bars"></i>
             </button>
             <div class="collapse navbar-collapse" id="navbarResponsive">
                 <ul class="navbar-nav ml-auto">
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <?= $this->t('language') ;?>
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <a class="dropdown-item" href="/en_PI/">Pirate</a>
-                            <a class="dropdown-item" href="/en_GB/">English</a>
-                            <a class="dropdown-item" href="/nl_BE/">Nederlands</a>
-                            <a class="dropdown-item" href="/fr_BE/">Français</a>
-                        </div>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link" data-toggle="dropdown" href="#">
+                        <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="fa fa-gear"></i>
                         </a>
-                        <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-                            <a href="/user/edit-profile" class="dropdown-item text-center text-muted">
-                                <i class="fa fa-user mr-2 pull-left"></i> Edit Profile
-                            </a>
-                            <div class="dropdown-divider"></div>
-                            <a href="/user/change-password" class="dropdown-item text-center text-muted">
-                                <?= Icon::custom(Icon::SHIELD, 'mr-2 pull-left') ?>Change Password
-                            </a>
-                            <div class="dropdown-divider"></div>
-                            <a href="/user/change-email" class="dropdown-item text-center text-muted">
-                                <?= Icon::custom(Icon::ENVELOPE, 'mr-2 pull-left') ?> Change Email
-                            </a>
-                            <div class="dropdown-divider"></div>
-                            <a href="/user/logout" class="dropdown-item text-center bg-danger"><?= Icon::SIGN_OUT ?> Sign Out</a>
-                        </div>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                            <li>
+                                <a href="/user/edit-profile" class="dropdown-item text-center text-muted">
+                                    <i class="fa fa-user mr-2 pull-left"></i> Edit Profile
+                                </a>
+                            </li>
+                            <li><div class="dropdown-divider"></div>
+                                <a href="/user/change-password" class="dropdown-item text-center text-muted">
+                                    <?= Icon::custom(Icon::SHIELD, 'mr-2 pull-left') ?>Change Password
+                                </a>
+                            </li>
+                            <li><div class="dropdown-divider"></div>
+                                <a href="/user/change-email" class="dropdown-item text-center text-muted">
+                                    <?= Icon::custom(Icon::ENVELOPE, 'mr-2 pull-left') ?> Change Email
+                                </a></li>
+                            <li class="dropdown-submenu"><div class="dropdown-divider"></div>
+                                <a class="dropdown-item dropdown-toggle text-muted" href="#">
+                                    <?= Icon::custom(Icon::LANGUAGE, 'mr-2 pull-left') ?> <?= $this->t('language') ;?>
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="/en_PI/user/home">Pirate</a></li>
+                                    <li><a class="dropdown-item" href="/en_GB/user/home">English</a></li>
+                                    <li><a class="dropdown-item" href="/nl_BE/user/home">Nederlands</a></li>
+                                    <li><a class="dropdown-item" href="/fr_BE/user/home">Français</a></li>
+                                </ul>
+                            </li>
+                            <li><div class="dropdown-divider"></div>
+                                <a href="/user/logout" class="dropdown-item text-center bg-danger text-light"><?= Icon::SIGN_OUT ?> Sign Out</a>
+                            </li>
+                        </ul>
                     </li>
                 </ul>
             </div>
@@ -102,13 +107,23 @@ $image = $person->getImage() ? new Image('data/uploads/' . $person->getImage()) 
 <script type="text/javascript">
     $(document).ready(function(){
         $('.tt').tooltip();
-        $('.datepicker').datetimepicker({
-            "format": "d/m/Y",
-            "timepicker": false
+
+        $('.dropdown-menu a.dropdown-toggle').on('click', function(e) {
+            if (!$(this).next().hasClass('show')) {
+                $(this).parents('.dropdown-menu').first().find('.show').removeClass('show');
+            }
+            var $subMenu = $(this).next('.dropdown-menu');
+            $subMenu.toggleClass('show');
+
+
+            $(this).parents('li.nav-item.dropdown.show').on('hidden.bs.dropdown', function(e) {
+                $('.dropdown-submenu .show').removeClass('show');
+            });
+
+            return false;
         });
-        $('.datetimepicker').datetimepicker({
-            "format": "d/m/Y H:i",
-        });
+
+
     });
 </script>
 </body>
