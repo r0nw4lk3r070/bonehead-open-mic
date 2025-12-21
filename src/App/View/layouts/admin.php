@@ -41,7 +41,7 @@ $image = $person->getImage() ? new Image('data/uploads/' . $person->getImage()) 
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark box-shadow" id="mainNav">
         <div class="container">
             <strong>
-                <a class="navbar-brand js-scroll-trigger" href="/user/home">
+                <a class="navbar-brand js-scroll-trigger" href="<?= $this->l() ?>/user/home">
                     <img src="/img/mic_only_sm.png" alt=""/>&nbsp;
                     Open Mic
                 </a>
@@ -58,17 +58,17 @@ $image = $person->getImage() ? new Image('data/uploads/' . $person->getImage()) 
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
                             <li>
-                                <a href="/user/edit-profile" class="dropdown-item text-center text-muted">
+                                <a href="<?= $this->l() ?>/user/edit-profile" class="dropdown-item text-center text-muted">
                                     <i class="fa fa-user mr-2 pull-left"></i> Edit Profile
                                 </a>
                             </li>
                             <li><div class="dropdown-divider"></div>
-                                <a href="/user/change-password" class="dropdown-item text-center text-muted">
+                                <a href="<?= $this->l() ?>/user/change-password" class="dropdown-item text-center text-muted">
                                     <?= Icon::custom(Icon::SHIELD, 'mr-2 pull-left') ?>Change Password
                                 </a>
                             </li>
                             <li><div class="dropdown-divider"></div>
-                                <a href="/user/change-email" class="dropdown-item text-center text-muted">
+                                <a href="<?= $this->l() ?>/user/change-email" class="dropdown-item text-center text-muted">
                                     <?= Icon::custom(Icon::ENVELOPE, 'mr-2 pull-left') ?> Change Email
                                 </a></li>
                             <li class="dropdown-submenu"><div class="dropdown-divider"></div>

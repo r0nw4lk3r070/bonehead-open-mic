@@ -109,7 +109,7 @@ $p = $person;
 
                 </form>
                 <?= $form ?>
-                <a id="home-button" href="/user/home" class="btn btn-success <?= ($p->getImage() && $p->getAka())
+                <a id="home-button" href="<?= $this->l() ?>/user/home" class="btn btn-success <?= ($p->getImage() && $p->getAka())
                     ? null : 'disabled'; ?> pull-right"><?= $this->t('home', 'user') ?></a>
                 <br />
             </div>
