@@ -1,5 +1,6 @@
 <?php
 
+use Bone\Address\AddressPackage;
 use Bone\App\AppPackage;
 use Bone\BoneDoctrine\BoneDoctrinePackage;
 use Bone\BoneUserApi\BoneUserApiPackage;
@@ -28,6 +29,7 @@ return [
         PushNotificationPackage::class,
         SettingsPackage::class,
         GeneratorPackage::class,
+        AddressPackage::class,
         AppPackage::class,
     ],
 ];

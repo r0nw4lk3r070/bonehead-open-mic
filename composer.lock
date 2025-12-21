@@ -335,21 +335,21 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/delboy1978uk/bone-address.git",
-                "reference": "4a1b98358f987bc451c889e03c3382cbc1f3a65d"
+                "reference": "f9f357dc3e6f24237230a6dded0ea841f25b7448"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/delboy1978uk/bone-address/zipball/4a1b98358f987bc451c889e03c3382cbc1f3a65d",
-                "reference": "4a1b98358f987bc451c889e03c3382cbc1f3a65d",
+                "url": "https://api.github.com/repos/delboy1978uk/bone-address/zipball/f9f357dc3e6f24237230a6dded0ea841f25b7448",
+                "reference": "f9f357dc3e6f24237230a6dded0ea841f25b7448",
                 "shasum": ""
             },
             "require": {
-                "boneframework/bone": "^v3.12",
-                "boneframework/contracts": "^v1.6",
+                "boneframework/contracts": "^v1.7",
+                "delboy1978uk/bone-doctrine": "^v2.14",
                 "delboy1978uk/country": "^v2.5"
             },
             "require-dev": {
-                "roave/security-advisories": "dev-master"
+                "roave/security-advisories": "dev-latest"
             },
             "default-branch": true,
             "type": "library",
@@ -373,7 +373,7 @@
                 "issues": "https://github.com/delboy1978uk/bone-address/issues",
                 "source": "https://github.com/delboy1978uk/bone-address/tree/master"
             },
-            "time": "2025-10-30T13:31:31+00:00"
+            "time": "2025-12-21T17:32:11+00:00"
         },
         {
             "name": "delboy1978uk/bone-console",
