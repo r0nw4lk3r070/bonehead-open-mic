@@ -2,6 +2,9 @@
 
 namespace Bone\App\Controller;
 
+use Bone\App\Entity\Venue;
+use Bone\BoneDoctrine\EntityManagerAwareInterface;
+use Bone\BoneDoctrine\Traits\HasEntityManagerTrait;
 use Bone\Controller\Controller;
 use Bone\Http\Response\HtmlResponse;
 use Del\SessionManager;
@@ -10,8 +13,10 @@ use Laminas\Diactoros\Response\RedirectResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
-class IndexController extends Controller
+class IndexController extends Controller implements EntityManagerAwareInterface
 {
+    use HasEntityManagerTrait;
+
     public function index(ServerRequestInterface $request): ResponseInterface
     {
         $session = SessionManager::getInstance();
@@ -20,7 +25,20 @@ class IndexController extends Controller
             return new RedirectResponse('/user/home');
         }
 
-        $body = $this->view->render('app::index');
+        $em = $this->getEntityManager();
+        $repo = $em->getRepository(Venue::class);
+        $venueCount = $repo->count();
+        $queryBuilder = $repo->createQueryBuilder('v')
+            ->select('v.country', 'COUNT(v.id) as venueCount')
+            ->groupBy('v.country');
+        $query = $queryBuilder->getQuery();
+        $countries = $query->getResult();
+        $countryCount = count($countries);
+
+        $body = $this->view->render('app::index', [
+            'venueCount' => $venueCount,
+            'countryCount' => $countryCount,
+        ]);
 
         return new HtmlResponse($body);
     }

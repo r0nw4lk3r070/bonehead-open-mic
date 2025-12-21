@@ -3,6 +3,7 @@
 namespace Bone\App;
 
 use Bone\App\Controller\IndexController;
+use Bone\Contracts\Container\EntityRegistrationInterface;
 use Bone\Controller\Init;
 use Bone\Router\Router;
 use Bone\Router\RouterConfigInterface;
@@ -10,12 +11,9 @@ use Barnacle\RegistrationInterface;
 use Barnacle\Container;
 use Bone\View\ViewRegistrationInterface;
 
-class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRegistrationInterface
+class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRegistrationInterface, EntityRegistrationInterface
 {
-    /**
-     * @param Container $c
-     */
-    public function addToContainer(Container $c)
+    public function addToContainer(Container $c): void
     {
         $c[IndexController::class] = $c->factory(function (Container $c) {
             $controller = new IndexController();
@@ -43,5 +41,10 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
         $router->map('GET', '/', [IndexController::class, 'index']);
 
         return $router;
+    }
+
+    public function getEntityPath(): string
+    {
+        return __DIR__ . '/Entity';
     }
 }

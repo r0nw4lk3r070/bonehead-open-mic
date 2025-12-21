@@ -43,6 +43,10 @@ use Del\Icon;
     <link rel="stylesheet" type="text/css" href="/css/jquery.datetimepicker.css"/ >
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
+    <link rel="preconnect" href="//fonts.googleapis.com">
+    <link rel="preconnect" href="//fonts.gstatic.com" crossorigin>
+    <link href="//fonts.googleapis.com/css2?family=BBH+Bogle&display=swap" rel="stylesheet">
+
     <!--Javascript -->
     <?= Cdn::jQueryJavascript() ?>
     <script src="/js/jquery.datetimepicker.js"></script>
