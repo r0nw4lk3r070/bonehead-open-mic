@@ -23,10 +23,26 @@ $name = $user->getPerson()->getFirstname() ?: $user->getEmail()
                         <img alt="Logo" src="<?= $logo ?>"/>
                     </div>
                     <p class="lead"><?= $this->t('home.placeholder', 'user') ?></p>
-                    <a class="btn btn-success" href="<?= $this->l() ?>/user/edit-profile"><?= $this->t('home.editprofile', 'user') ?></a>
-                    <a class="btn btn-primary" href="<?= $this->l() ?>/user/change-email"><?= $this->t('home.changeemail', 'user') ?></a>
-                    <a class="btn btn-warning" href="<?= $this->l() ?>/user/change-password"><?= $this->t('home.changepass', 'user') ?></a>
-                    <a class="btn btn-danger" href="<?= $this->l() ?>/user/logout"><?= $this->t('home.logout', 'user') ?></a>
+                    <a class="btn btn-success" href="<?= $this->l() ?>/admin/venues">
+                        <?= \Del\Icon::MUSIC ?>
+                        <?= $this->t('Venues') ?>
+                    </a>
+                    <a class="btn btn-success" href="<?= $this->l() ?>/user/edit-profile">
+                        <?= \Del\Icon::USER ?>
+                        <?= $this->t('home.editprofile', 'user') ?>
+                    </a>
+                    <a class="btn btn-primary" href="<?= $this->l() ?>/user/change-email">
+                        <?= \Del\Icon::ENVELOPE ?>
+                        <?= $this->t('home.changeemail', 'user') ?>
+                    </a>
+                    <a class="btn btn-warning" href="<?= $this->l() ?>/user/change-password">
+                        <?= \Del\Icon::LOCK ?>
+                        <?= $this->t('home.changepass', 'user') ?>
+                    </a>
+                    <a class="btn btn-danger" href="<?= $this->l() ?>/user/logout">
+                        <?= \Del\Icon::SIGN_OUT ?>
+                        <?= $this->t('home.logout', 'user') ?>
+                    </a>
                 </div>
             </div>
         </div>
