@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a2cf95c23aea39dfcef0a9058abeabde",
+    "content-hash": "7284c178b408976cf5fc6eacfb23436e",
     "packages": [
         {
             "name": "alymosul/exponent-server-sdk-php",
@@ -328,6 +328,52 @@
                 "source": "https://github.com/delboy1978uk/barnacle/tree/v2.5.3"
             },
             "time": "2024-11-16T12:54:40+00:00"
+        },
+        {
+            "name": "delboy1978uk/bone-address",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/delboy1978uk/bone-address.git",
+                "reference": "4a1b98358f987bc451c889e03c3382cbc1f3a65d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/delboy1978uk/bone-address/zipball/4a1b98358f987bc451c889e03c3382cbc1f3a65d",
+                "reference": "4a1b98358f987bc451c889e03c3382cbc1f3a65d",
+                "shasum": ""
+            },
+            "require": {
+                "boneframework/bone": "^v3.12",
+                "boneframework/contracts": "^v1.6",
+                "delboy1978uk/country": "^v2.5"
+            },
+            "require-dev": {
+                "roave/security-advisories": "dev-master"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Bone\\Address\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Derek Stephen McLean",
+                    "email": "delboy1978uk@gmail.com"
+                }
+            ],
+            "description": "Address package for Bone Framework",
+            "support": {
+                "issues": "https://github.com/delboy1978uk/bone-address/issues",
+                "source": "https://github.com/delboy1978uk/bone-address/tree/master"
+            },
+            "time": "2025-10-30T13:31:31+00:00"
         },
         {
             "name": "delboy1978uk/bone-console",
@@ -15017,6 +15063,7 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "boneframework/generator": 20,
+        "delboy1978uk/bone-address": 20,
         "roave/security-advisories": 20
     },
     "prefer-stable": false,
