@@ -11,13 +11,13 @@ use Bone\Http\Response\HtmlResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
-class VenueController extends Controller implements EntityManagerAwareInterface
+class OpenMicAdminController extends Controller implements EntityManagerAwareInterface
 {
     use HasEntityManagerTrait;
 
     public function index(ServerRequestInterface $request): ResponseInterface
     {
-        $body = $this->getView()->render('venues::index', []);
+        $body = $this->getView()->render('app::my-open-mics', []);
 
         return new HtmlResponse($body);
     }

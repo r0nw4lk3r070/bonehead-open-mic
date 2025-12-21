@@ -1,0 +1,23 @@
+<?php
+
+?>
+<div class="container">
+    <h1 class="text-light mt5"><?= $this->t('My Open Mics') ?></h1>
+    <hr class="border-white">
+    <div class="row">
+        <div class="col-md-8 p5">
+            <div class="card p10">
+                <p class="lead text-center mt10"><?= $this->t('You have not have any favourite open mics.') ?></p>
+<!--                <br />-->
+            </div>
+        </div>
+        <div class="col-md-4 p5">
+            <div class="card p10 text-center">
+                <p class="lead"><?= $this->t('You do not organise an open mic.') ?></p>
+                <br>
+                <a href="/open-mic/create" class="btn btn-success"><?= $this->t('Start an Open Mic') ?></a>
+            </div>
+        </div>
+    </div>
+</div>
+

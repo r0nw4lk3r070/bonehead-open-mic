@@ -3,7 +3,7 @@
 namespace Bone\App;
 
 use Bone\App\Controller\IndexController;
-use Bone\App\Controller\VenueController;
+use Bone\App\Controller\OpenMicAdminController;
 use Bone\Contracts\Container\EntityRegistrationInterface;
 use Bone\Controller\Init;
 use Bone\Router\Router;
@@ -23,8 +23,8 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
             return Init::controller($controller, $c);
         });
 
-        $c[VenueController::class] = $c->factory(function (Container $c) {
-            $controller = new VenueController();
+        $c[OpenMicAdminController::class] = $c->factory(function (Container $c) {
+            $controller = new OpenMicAdminController();
 
             return Init::controller($controller, $c);
         });
@@ -36,7 +36,6 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
             'app' => __DIR__ . '/View/index',
             'error' => __DIR__ . '/View/error',
             'layouts' => __DIR__ . '/View/layouts',
-            'venues' => __DIR__ . '/View/venues',
         ];
     }
 
@@ -49,7 +48,7 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
     {
         $sessionAuth = $c->get(SessionAuth::class);
         $router->map('GET', '/', [IndexController::class, 'index']);
-        $router->map('GET', '/admin/venues', [VenueController::class, 'index'])->middleware($sessionAuth);
+        $router->map('GET', '/my-open-mics', [OpenMicAdminController::class, 'index'])->middleware($sessionAuth);
 
         return $router;
     }

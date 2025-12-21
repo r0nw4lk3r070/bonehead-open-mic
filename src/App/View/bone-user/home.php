@@ -23,9 +23,9 @@ $name = $user->getPerson()->getFirstname() ?: $user->getEmail()
                         <img alt="Logo" src="<?= $logo ?>"/>
                     </div>
                     <p class="lead"><?= $this->t('home.placeholder', 'user') ?></p>
-                    <a class="btn btn-success" href="<?= $this->l() ?>/admin/venues">
+                    <a class="btn btn-success" href="<?= $this->l() ?>/my-open-mics">
                         <?= \Del\Icon::MUSIC ?>
-                        <?= $this->t('Venues') ?>
+                        <?= $this->t('Your Open Mics') ?>
                     </a>
                     <a class="btn btn-success" href="<?= $this->l() ?>/user/edit-profile">
                         <?= \Del\Icon::USER ?>
