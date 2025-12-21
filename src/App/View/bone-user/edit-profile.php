@@ -24,9 +24,6 @@ $p = $person;
         <div class="row justify-content-md-center">
             <div class="col-md-8">
                 <?= isset($message) ? $this->alert($message) : '' ?>
-                <div id="alert" class="alert alert-info alert-dismissible" role="alert">
-                    <?= $this->t('editprofile.alert', 'user') ?>
-                </div>
                 <form action="" method="post">
                     <div id="existing-avatar" class="<?= $p->getImage() ? null : 'hide'; ?>">
                         <img id="my-avatar" src="/api/user/avatar" alt="<?= $p->getAka(); ?>"

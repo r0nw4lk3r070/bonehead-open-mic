@@ -1,6 +1,6 @@
 {
-  "name": "boneframework/bone-native-backend-api",
-  "description": "A pre-configured Bone Framefork OAuth2 API for use with Bone Native",
+  "name": "defiere/open-mic",
+  "description": "Open Mic App",
   "type": "project",
   "authors": [
     {
@@ -52,6 +52,7 @@
     },
     "classmap": ["data/proxies/"]
   },
+  "minimum-stability": "dev",
   "config": {
     "allow-plugins": {
       "phpro/grumphp": false
