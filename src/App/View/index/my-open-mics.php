@@ -28,7 +28,7 @@
                     <?php foreach ($organised as $openMic) { ?>
                         <p class="lead pl5">
                             <?= $openMic->getName()?>
-                            <a href="<?= $this->l()?>/open-mic/admin/<?= $openMic->getId()?>" class="btn btn-primary pull-right"><?= $this->t('Admin')?></a>
+                            <a href="<?= $this->l()?>/open-mic/<?= $openMic->getUrlSlug()?>/admin" class="btn btn-primary pull-right"><?= $this->t('Admin')?></a>
                         </p>
                     <?php } ?>
                     <a href="<?= $this->l()?>/open-mic/create"><?= $this->t('Create another open mic')?></a>

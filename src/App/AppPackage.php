@@ -5,6 +5,8 @@ namespace Bone\App;
 use Bone\Address\Service\AddressService;
 use Bone\App\Controller\IndexController;
 use Bone\App\Controller\OpenMicAdminController;
+use Bone\App\Middleware\OpenMicAdminMiddleware;
+use Bone\App\Middleware\OpenMicMiddleware;
 use Bone\App\Service\OpenMicService;
 use Bone\App\Service\VenueService;
 use Bone\Contracts\Container\EntityRegistrationInterface;
@@ -16,6 +18,7 @@ use Barnacle\Container;
 use Bone\User\Http\Middleware\SessionAuth;
 use Bone\View\ViewRegistrationInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use League\Route\RouteGroup;
 
 class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRegistrationInterface, EntityRegistrationInterface
 {
@@ -64,11 +67,18 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
 
     public function addRoutes(Container $c, Router $router): Router
     {
+        $em = $c->get(EntityManagerInterface::class);
+        $openMic = new OpenMicMiddleware($em);
+        $openMicAdmin = new OpenMicAdminMiddleware($em);
         $sessionAuth = $c->get(SessionAuth::class);
         $router->map('GET', '/', [IndexController::class, 'index']);
         $router->map('GET', '/my-open-mics', [OpenMicAdminController::class, 'index'])->middleware($sessionAuth);
         $router->map('GET', '/open-mic/create', [OpenMicAdminController::class, 'create'])->middleware($sessionAuth);
         $router->map('POST', '/open-mic/create', [OpenMicAdminController::class, 'create'])->middleware($sessionAuth);
+
+        $router->group('/open-mic/{slug}/admin', function (RouteGroup $route) {
+            $route->map('GET', '/', [OpenMicAdminController::class, 'admin']);
+        })->middlewares([$sessionAuth, $openMic, $openMicAdmin]);
 
         return $router;
     }

@@ -8,7 +8,7 @@
         <div class="col-md-6 text-center">
 <!--            <img src="/img/logo_std.png" alt="Open Mic" class="glow"/>-->
             <form action="">
-                <h1 class="bbh-bogle-regular text-xxl text-light ">Find an Open Mic</h1>
+                <h1 class="bbh-bogle-regular text-xxl text-light "><?= $this->t('Find an Open Mic') ?></h1>
                 <input type="text" class="form-control form-control-lg" name="search" placeholder="Type a venue or location" />
             </form>
             <div class="mt-5 text-center">
