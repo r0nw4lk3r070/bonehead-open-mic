@@ -5,6 +5,7 @@ namespace Bone\App;
 use Bone\Address\Service\AddressService;
 use Bone\App\Controller\IndexController;
 use Bone\App\Controller\OpenMicAdminController;
+use Bone\App\Controller\OpenMicController;
 use Bone\App\Middleware\OpenMicAdminMiddleware;
 use Bone\App\Middleware\OpenMicMiddleware;
 use Bone\App\Service\OpenMicService;
@@ -49,6 +50,13 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
 
             return Init::controller($controller, $c);
         });
+
+        $c[OpenMicController::class] = $c->factory(function (Container $c) {
+            $openMicService = $c->get(OpenMicService::class);
+            $controller = new OpenMicController($openMicService);
+
+            return Init::controller($controller, $c);
+        });
     }
 
     public function addViews(): array
@@ -76,6 +84,7 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
         $router->map('GET', '/my-open-mics', [OpenMicAdminController::class, 'index'])->middleware($sessionAuth);
         $router->map('GET', '/open-mic/create', [OpenMicAdminController::class, 'create'])->middleware($sessionAuth);
         $router->map('POST', '/open-mic/create', [OpenMicAdminController::class, 'create'])->middleware($sessionAuth);
+        $router->map('GET', '/open-mic/{slug}', [OpenMicController::class, 'openMicProfile'])->middleware($openMic);
 
         $router->group('/open-mic/{slug}/admin', function (RouteGroup $route) {
             $route->map('GET', '/', [OpenMicAdminController::class, 'admin']);

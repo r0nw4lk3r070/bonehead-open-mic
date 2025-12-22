@@ -186,6 +186,7 @@ class IndexController extends Controller implements EntityManagerAwareInterface
     {
         $results = [];
         $search = $request->getQueryParams()['term'] ?? '';
+        $search = \strtolower($search);
         $qb = $this->getEntityManager()->getRepository(OpenMic::class)->createQueryBuilder('o');
         $openMics = $qb->select('o')
             ->join('o.venue', 'v')
