@@ -191,9 +191,9 @@ class IndexController extends Controller implements EntityManagerAwareInterface
         $openMics = $qb->select('o')
             ->join('o.venue', 'v')
             ->join('v.address', 'a')
-            ->where('o.name LIKE :search')
-            ->orWhere('v.name LIKE :search')
-            ->orWhere('a.city LIKE :search')
+            ->where('LOWER(o.name) LIKE :search')
+            ->orWhere('LOWER(v.name) LIKE :search')
+            ->orWhere('LOWER(a.city) LIKE :search')
             ->setParameter(':search', '%' . $search . '%')
             ->getQuery()
             ->getResult();
