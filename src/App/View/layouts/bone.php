@@ -39,6 +39,7 @@ use Del\Icon;
     <?= Cdn::bootstrapCssLink() ;?>
     <?= Cdn::delCssLink() ;?>
     <?= Cdn::fontAwesomeCssLink('4.7.1') ;?>
+    <?= Cdn::jQueryUiCssLink() ;?>
     <link rel="stylesheet" type="text/css" href="/css/style.css"/ >
     <link rel="stylesheet" type="text/css" href="/css/jquery.datetimepicker.css"/ >
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -49,6 +50,7 @@ use Del\Icon;
 
     <!--Javascript -->
     <?= Cdn::jQueryJavascript() ?>
+    <?= Cdn::jQueryUIJavascript() ?>
     <script src="/js/jquery.datetimepicker.js"></script>
 </head>
 <body class="bg-light">

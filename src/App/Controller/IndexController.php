@@ -2,6 +2,7 @@
 
 namespace Bone\App\Controller;
 
+use Bone\App\Entity\OpenMic;
 use Bone\App\Entity\Venue;
 use Bone\BoneDoctrine\EntityManagerAwareInterface;
 use Bone\BoneDoctrine\Traits\HasEntityManagerTrait;
@@ -179,5 +180,27 @@ class IndexController extends Controller implements EntityManagerAwareInterface
     {
         // this is just example, we normally would validate and create an entity
         return new JsonResponse($request->getParsedBody());
+    }
+
+    public function search(ServerRequestInterface $request): ResponseInterface
+    {
+        $results = [];
+        $search = $request->getQueryParams()['term'] ?? '';
+        $qb = $this->getEntityManager()->getRepository(OpenMic::class)->createQueryBuilder('o');
+        $openMics = $qb->select('o')
+            ->join('o.venue', 'v')
+            ->join('v.address', 'a')
+            ->where('o.name LIKE :search')
+            ->orWhere('v.name LIKE :search')
+            ->orWhere('a.city LIKE :search')
+            ->setParameter(':search', '%' . $search . '%')
+            ->getQuery()
+            ->getResult();
+
+        foreach ($openMics as $openMic) {
+            $results[$openMic->getUrlSlug()] = $openMic->getName() . ', ' . $openMic->getVenue()->getName() . ', '.$openMic->getVenue()->getAddress()->getCity();
+        }
+
+        return new JsonResponse($results);
     }
 }

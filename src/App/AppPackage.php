@@ -72,6 +72,7 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
         $openMicAdmin = new OpenMicAdminMiddleware($em);
         $sessionAuth = $c->get(SessionAuth::class);
         $router->map('GET', '/', [IndexController::class, 'index']);
+        $router->map('GET', '/search', [IndexController::class, 'search']);
         $router->map('GET', '/my-open-mics', [OpenMicAdminController::class, 'index'])->middleware($sessionAuth);
         $router->map('GET', '/open-mic/create', [OpenMicAdminController::class, 'create'])->middleware($sessionAuth);
         $router->map('POST', '/open-mic/create', [OpenMicAdminController::class, 'create'])->middleware($sessionAuth);

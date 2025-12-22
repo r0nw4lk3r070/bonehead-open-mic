@@ -7,9 +7,9 @@
         <div class="col-md-3"></div>
         <div class="col-md-6 text-center">
 <!--            <img src="/img/logo_std.png" alt="Open Mic" class="glow"/>-->
-            <form action="">
+            <form action="" class="ui-widget">
                 <h1 class="bbh-bogle-regular text-xxl text-light "><?= $this->t('Find an Open Mic') ?></h1>
-                <input type="text" class="form-control form-control-lg" name="search" placeholder="Type a venue or location" />
+                <input type="text" class="form-control form-control-lg" id="search" name="search" placeholder="<?= $this->t('Type a venue or location')?>" />
             </form>
             <div class="mt-5 text-center">
                 <a href="<?= $this->l() ?>/user/login"
@@ -24,3 +24,30 @@
         <div class="col-md-3"></div>
     </div>
 </div>
+<script type="text/javascript">
+    $(document).ready(function(){
+
+        $( "#search" ).autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: '/search',
+                    type: 'GET',
+                    dataType: 'json',
+                    data: request,
+                    success: function (data) {
+                        response($.map(data, function (value, key) {
+                            return {
+                                label: value,
+                                value: key
+                            };
+                        }));
+                    }
+                });
+            },
+            minLength: 2,
+            select: function( event, ui ) {
+                window.location.href = '/open-mic/' + ui.item.value
+            }
+        });
+    });
+</script>

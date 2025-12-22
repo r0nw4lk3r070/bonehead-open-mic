@@ -30,6 +30,7 @@ $image = $person->getImage() ? new Image('data/uploads/' . $person->getImage()) 
     <?= Cdn::bootstrapCssLink() ;?>
     <?= Cdn::delCssLink() ;?>
     <?= Cdn::fontAwesomeCssLink('4.7.1') ;?>
+    <?= Cdn::jQueryUiCssLink() ;?>
     <link rel="stylesheet" type="text/css" href="/css/style.css"/>
     <link rel="stylesheet" type="text/css" href="/css/jquery.datetimepicker.css" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -39,6 +40,7 @@ $image = $person->getImage() ? new Image('data/uploads/' . $person->getImage()) 
     <link href="//fonts.googleapis.com/css2?family=BBH+Bogle&display=swap" rel="stylesheet">
 
     <?= Cdn::jQueryJavascript() ?>
+    <?= Cdn::jQueryUIJavascript() ?>
 </head>
 <body class="bg-light">
 <section id="nav">
