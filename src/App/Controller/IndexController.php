@@ -194,6 +194,7 @@ class IndexController extends Controller implements EntityManagerAwareInterface
             ->where('LOWER(o.name) LIKE :search')
             ->orWhere('LOWER(v.name) LIKE :search')
             ->orWhere('LOWER(a.city) LIKE :search')
+            ->orWhere('LOWER(a.country) LIKE :search')
             ->setParameter(':search', '%' . $search . '%')
             ->getQuery()
             ->getResult();

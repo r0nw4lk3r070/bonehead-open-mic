@@ -68,23 +68,7 @@ use Del\Icon;
             </button>
             <div class="collapse navbar-collapse" id="navbarResponsive">
                 <ul class="navbar-nav ml-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= $this->l() ;?>/user/register"><?= $this->t('user.register', 'user') ;?></a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= $this->l() ;?>/user/login"><?= $this->t('login.h1', 'user') ;?></a>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <?= $this->t('language') ;?>
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <a class="dropdown-item" href="/en_PI/">Pirate</a>
-                            <a class="dropdown-item" href="/en_GB/">English</a>
-                            <a class="dropdown-item" href="/nl_BE/">Nederlands</a>
-                            <a class="dropdown-item" href="/fr_BE/">Français</a>
-                        </div>
-                    </li>
+                    <?= $this->loginNav() ?>
                 </ul>
             </div>
         </div>

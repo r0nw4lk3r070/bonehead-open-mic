@@ -57,6 +57,11 @@ $image = $person->getImage() ? new Image('data/uploads/' . $person->getImage()) 
                 <i class="fa fa-bars"></i>
             </button>
             <div class="collapse navbar-collapse" id="navbarResponsive">
+                <div class="navbar-collapse justify-content-center">
+                    <form class="form-inline my-2 my-lg-0">
+                        <input id="navsearch" name="search" class="form-control mr-sm-2" type="search" placeholder="Find an open mic.." aria-label="Find an open mic..">
+                    </form>
+                </div>
                 <ul class="navbar-nav ml-auto">
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -130,6 +135,28 @@ $image = $person->getImage() ? new Image('data/uploads/' . $person->getImage()) 
         });
 
 
+        $( "#navsearch" ).autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: '/search',
+                    type: 'GET',
+                    dataType: 'json',
+                    data: request,
+                    success: function (data) {
+                        response($.map(data, function (value, key) {
+                            return {
+                                label: value,
+                                value: key
+                            };
+                        }));
+                    }
+                });
+            },
+            minLength: 2,
+            select: function( event, ui ) {
+                window.location.href = '/open-mic/' + ui.item.value
+            }
+        });
     });
 </script>
 </body>

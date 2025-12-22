@@ -10,6 +10,7 @@ use Bone\App\Middleware\OpenMicAdminMiddleware;
 use Bone\App\Middleware\OpenMicMiddleware;
 use Bone\App\Service\OpenMicService;
 use Bone\App\Service\VenueService;
+use Bone\App\View\Extension\LoginNav;
 use Bone\Contracts\Container\EntityRegistrationInterface;
 use Bone\Controller\Init;
 use Bone\Router\Router;
@@ -70,7 +71,10 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
 
     public function addViewExtensions(Container $c): array
     {
-        return [];
+        $em = $c->get(EntityManagerInterface::class);
+        $loginNav = new LoginNav($em);
+
+        return [$loginNav];
     }
 
     public function addRoutes(Container $c, Router $router): Router
