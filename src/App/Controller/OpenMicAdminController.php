@@ -27,7 +27,7 @@ class OpenMicAdminController extends Controller implements EntityManagerAwareInt
     {
         $body = $this->getView()->render('app::my-open-mics', []);
 
-        return new HtmlResponse($body);
+        return new HtmlResponse($body, 200, ['layout' => 'layouts::admin']);
     }
 
     public function create(ServerRequestInterface $request): ResponseInterface
@@ -48,6 +48,6 @@ class OpenMicAdminController extends Controller implements EntityManagerAwareInt
             'form' => $form->render()
         ]);
 
-        return new HtmlResponse($body);
+        return new HtmlResponse($body, 200, ['layout' => 'layouts::admin']);
     }
 }

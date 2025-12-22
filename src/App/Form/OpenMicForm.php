@@ -16,16 +16,16 @@ class OpenMicForm extends AbstractForm
     public function init()
     {
         $name = new Text('name');
-        $name->setLabel('Name');
+        $name->setLabel('Event Name');
         $this->addField($name);
         $description = new Text('description');
         $description->setLabel('Description');
         $this->addField($description);
         $venueName = new Text('venueName');
-        $venueName->setLabel('venueName');
+        $venueName->setLabel('Venue Name');
         $this->addField($venueName);
         $venueDescription = new Text('venueDescription');
-        $venueDescription->setLabel('Description');
+        $venueDescription->setLabel('Venue Description');
         $this->addField($venueDescription);
         $this->addAddressFields($this);
         $submit = new Submit('Add');

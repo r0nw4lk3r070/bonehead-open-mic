@@ -7,7 +7,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="card p10">
-                <p class="lead text-center mt10"><?= $this->t('Find your venue or add it.') ?></p>
+                <p class="lead text-center mt10"><?= $this->t('Add details of your event and venue') ?></p>
                 <?= $form ?>
             </div>
         </div>
