@@ -4,10 +4,9 @@ $add = $venue->getAddress();
 ?>
 <div class="container">
     <div class="row mt-5">
-        <div class="col-md-6 text-center mb20">
+        <div class="col-md-6 text-center mb20 align-content-center">
             <h1 class="bbh-bogle-regular text-xxl text-light "><?= $openMic->getName() ?></h1>
-            <p class="lead text-light"><?= $venue->getName() ?></p>
-            <a href="<?= $this->l()?>/" class="btn btn-success btn-lg"><?= $venue->getName() ?></a>
+            <p class="lead text-light"><?= $openMic->getDescription() ?></p>
         </div>
         <div class="col-md-6 mb20">
             <div class="p5 card shadow">
