@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bone\App\Controller;
 
 use Bone\Address\Service\AddressService;
+use Bone\App\Entity\OpenMic;
 use Bone\App\Form\OpenMicForm;
 use Bone\App\Service\OpenMicService;
 use Bone\App\Service\VenueService;
@@ -25,7 +26,14 @@ class OpenMicAdminController extends Controller implements EntityManagerAwareInt
 
     public function index(ServerRequestInterface $request): ResponseInterface
     {
-        $body = $this->getView()->render('app::my-open-mics', []);
+        $organised = $this->getEntityManager()->getRepository(OpenMic::class)->findBy([
+            'user' => $request->getAttribute('user'),
+        ]);
+
+        $body = $this->getView()->render('app::my-open-mics', [
+            'favourites' => [],
+            'organised' => $organised,
+        ]);
 
         return new HtmlResponse($body, 200, ['layout' => 'layouts::admin']);
     }

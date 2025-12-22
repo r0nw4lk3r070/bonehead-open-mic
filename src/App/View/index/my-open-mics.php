@@ -1,5 +1,6 @@
 <?php
-
+/** @var \Doctrine\Common\Collections\Collection<\Bone\App\Entity\OpenMic> $favourites */
+/** @var \Doctrine\Common\Collections\Collection<\Bone\App\Entity\OpenMic> $organised */
 ?>
 <div class="container">
     <h1 class="text-light mt5"><?= $this->t('My Open Mics') ?></h1>
@@ -7,16 +8,28 @@
     <div class="row">
         <div class="col-md-8 p5">
             <div class="card p10">
-                <p class="lead text-center mt10"><?= $this->t('You have not have any favourite open mics.') ?></p>
-<!--                <br />-->
+                <?php if (\count($favourites) === 0) { ?>
+                    <p class="lead text-center mt10"><?= $this->t('You have not have any favourite open mics.') ?></p>
+                <?php } else { ?>
+                <p class="lead text-center mt10">@todo view </p>
+                <?php } ?>
             </div>
         </div>
         <div class="col-md-4 p5">
-            <div class="card p10 text-center">
-                <p class="lead"><?= $this->t('You do not organise an open mic.') ?></p>
-                <br>
-                <a href="/open-mic/create" class="btn btn-success"><?= $this->t('Start an Open Mic') ?></a>
-            </div>
+            <?php if (\count($organised) === 0) { ?>
+                <div class="card p10 text-center">
+                    <p class="lead"><?= $this->t('You do not organise an open mic.') ?></p>
+                    <br>
+                    <a href="/open-mic/create" class="btn btn-success"><?= $this->t('Start an Open Mic') ?></a>
+                </div>
+            <?php } else { ?>
+                <div class="card p10">
+                    <h3>Your open Mics</h3>
+                    <?php foreach ($organised as $openMic) { ?>
+                        <p class="lead"><?= $openMic->getName()?></p>
+                    <?php } ?>
+                </div>
+            <?php } ?>
         </div>
     </div>
 </div>
