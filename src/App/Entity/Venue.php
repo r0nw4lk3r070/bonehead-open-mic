@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace Bone\App\Entity;
 
+use Bone\Address\Traits\HasManyToOneAddress;
 use Bone\BoneDoctrine\Attributes\Visibility;
 use Bone\BoneDoctrine\Traits\HasId;
 use Bone\BoneDoctrine\Traits\HasName;
 use Del\Form\Field\Attributes\Field;
 use Del\Form\Traits\HasFormFields;
-use Del\Traits\HasCountryTrait;
+use Del\Traits\HasUser;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -25,12 +26,8 @@ class Venue
     #[Visibility('all')]
     private string $description = '';
 
-    #[ORM\Column(type: 'integer')]
-    #[Field('required|integer')]
-    #[Visibility('all')]
-    private int $createdBy;
-
-    use HasCountryTrait;
+    use HasUser;
+    use HasManyToOneAddress;
 
     public function getDescription(): string
     {

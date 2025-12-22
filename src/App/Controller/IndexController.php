@@ -29,8 +29,9 @@ class IndexController extends Controller implements EntityManagerAwareInterface
         $repo = $em->getRepository(Venue::class);
         $venueCount = $repo->count();
         $queryBuilder = $repo->createQueryBuilder('v')
-            ->select('v.country', 'COUNT(v.id) as venueCount')
-            ->groupBy('v.country');
+            ->select('a.country')
+            ->join('v.address', 'a')
+            ->groupBy('a.country');
         $query = $queryBuilder->getQuery();
         $countries = $query->getResult();
         $countryCount = count($countries);

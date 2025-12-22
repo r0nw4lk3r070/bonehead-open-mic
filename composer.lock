@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7284c178b408976cf5fc6eacfb23436e",
+    "content-hash": "1ce214428d1925cabbcbe8241df0d777",
     "packages": [
         {
             "name": "alymosul/exponent-server-sdk-php",
@@ -331,16 +331,16 @@
         },
         {
             "name": "delboy1978uk/bone-address",
-            "version": "dev-master",
+            "version": "v2.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/delboy1978uk/bone-address.git",
-                "reference": "f9f357dc3e6f24237230a6dded0ea841f25b7448"
+                "reference": "83f7fb4bd83e5d5d85e0591abce216bd8d72c30c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/delboy1978uk/bone-address/zipball/f9f357dc3e6f24237230a6dded0ea841f25b7448",
-                "reference": "f9f357dc3e6f24237230a6dded0ea841f25b7448",
+                "url": "https://api.github.com/repos/delboy1978uk/bone-address/zipball/83f7fb4bd83e5d5d85e0591abce216bd8d72c30c",
+                "reference": "83f7fb4bd83e5d5d85e0591abce216bd8d72c30c",
                 "shasum": ""
             },
             "require": {
@@ -351,7 +351,6 @@
             "require-dev": {
                 "roave/security-advisories": "dev-latest"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -371,9 +370,9 @@
             "description": "Address package for Bone Framework",
             "support": {
                 "issues": "https://github.com/delboy1978uk/bone-address/issues",
-                "source": "https://github.com/delboy1978uk/bone-address/tree/master"
+                "source": "https://github.com/delboy1978uk/bone-address/tree/v2.2.0"
             },
-            "time": "2025-12-21T17:32:11+00:00"
+            "time": "2025-12-22T00:05:52+00:00"
         },
         {
             "name": "delboy1978uk/bone-console",
@@ -15063,7 +15062,6 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "boneframework/generator": 20,
-        "delboy1978uk/bone-address": 20,
         "roave/security-advisories": 20
     },
     "prefer-stable": false,

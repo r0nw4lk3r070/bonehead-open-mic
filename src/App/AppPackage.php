@@ -2,8 +2,11 @@
 
 namespace Bone\App;
 
+use Bone\Address\Service\AddressService;
 use Bone\App\Controller\IndexController;
 use Bone\App\Controller\OpenMicAdminController;
+use Bone\App\Service\OpenMicService;
+use Bone\App\Service\VenueService;
 use Bone\Contracts\Container\EntityRegistrationInterface;
 use Bone\Controller\Init;
 use Bone\Router\Router;
@@ -12,6 +15,7 @@ use Barnacle\RegistrationInterface;
 use Barnacle\Container;
 use Bone\User\Http\Middleware\SessionAuth;
 use Bone\View\ViewRegistrationInterface;
+use Doctrine\ORM\EntityManagerInterface;
 
 class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRegistrationInterface, EntityRegistrationInterface
 {
@@ -23,8 +27,22 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
             return Init::controller($controller, $c);
         });
 
+        $c[VenueService::class] = $c->factory(function (Container $c) {
+            $em = $c->get(EntityManagerInterface::class);
+
+            return new VenueService($em);
+        });
+
+        $c[OpenMicService::class] = $c->factory(function (Container $c) {
+            $em = $c->get(EntityManagerInterface::class);
+            $addressService  = $c->get(AddressService::class);
+
+            return new OpenMicService($em, $addressService);
+        });
+
         $c[OpenMicAdminController::class] = $c->factory(function (Container $c) {
-            $controller = new OpenMicAdminController();
+            $openMicService = $c->get(OpenMicService::class);
+            $controller = new OpenMicAdminController($openMicService);
 
             return Init::controller($controller, $c);
         });
@@ -49,6 +67,7 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
         $sessionAuth = $c->get(SessionAuth::class);
         $router->map('GET', '/', [IndexController::class, 'index']);
         $router->map('GET', '/my-open-mics', [OpenMicAdminController::class, 'index'])->middleware($sessionAuth);
+        $router->map('GET', '/open-mic/create', [OpenMicAdminController::class, 'create'])->middleware($sessionAuth);
 
         return $router;
     }

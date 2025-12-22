@@ -1,0 +1,61 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Bone\App\Entity;
+
+use Bone\BoneDoctrine\Attributes\Visibility;
+use Bone\BoneDoctrine\Traits\HasId;
+use Bone\BoneDoctrine\Traits\HasName;
+use Del\Form\Field\Attributes\Field;
+use Del\Form\Traits\HasFormFields;
+use Del\Traits\HasUser;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity]
+#[ORM\HasLifecycleCallbacks]
+class OpenMic
+{
+    use HasFormFields;
+    use HasId;
+    use HasName;
+
+    #[ORM\Column(type: 'string', length: 255)]
+    #[Field('required|string|max:255')]
+    #[Visibility('all')]
+    private string $description = '';
+
+    #[ORM\ManyToOne(targetEntity: Venue::class)]
+    private Venue $venue;
+
+    use HasUser;
+
+    public function getDescription(): string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(string $description): void
+    {
+        $this->description = $description;
+    }
+
+    public function getVenue(): Venue
+    {
+        return $this->venue;
+    }
+
+    public function setVenue(Venue $venue): void
+    {
+        $this->venue = $venue;
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'name' => $this->name,
+            'description' => $this->description,
+            'venue' => $this->venue->toArray(),
+        ];
+    }
+}

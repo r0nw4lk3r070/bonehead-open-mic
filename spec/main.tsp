@@ -43,3 +43,18 @@ interface VenueOps {
   ): UpdatedResponse<Venue>;
   @delete delete(@path id: string): DeletedResponse;
 }
+
+@tag("OpenMics")
+@useAuth(BearerAuth)
+@route("/open-mics")
+interface OpenMicOps {
+  @get list(...PaginatedRequest): PaginatedResponse<OpenMic>;
+  @post post(@body OpenMicBody: OpenMic): CreatedResponse<OpenMic>;
+  @route("{id}}")
+  @get get(@path id: string): RecordResponse<OpenMic>;
+  @patch update(
+    @path id: string,
+    @body OpenMicBody: OpenMic,
+  ): UpdatedResponse<OpenMic>;
+  @delete delete(@path id: string): DeletedResponse;
+}
