@@ -24,8 +24,10 @@ class OpenMicController extends Controller implements EntityManagerAwareInterfac
     public function openMicProfile(ServerRequestInterface $request): ResponseInterface
     {
         $openMic = $request->getAttribute(OpenMic::class);
+        $user = $request->getAttribute('user');
         $body = $this->getView()->render('app::open-mic-profile', [
             'openMic' => $openMic,
+            'user' => $user,
         ]);
 
         return new HtmlResponse($body);
