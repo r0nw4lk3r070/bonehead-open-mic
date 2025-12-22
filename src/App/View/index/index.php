@@ -17,9 +17,9 @@
                 <a href="<?= $this->l() ?>/user/register"
                    class="btn btn-primary"><?= \Del\Icon::EDIT; ?> <?= $this->t('user.register', 'user') ?></a>
             </div>
-            <h2 class="bbh-bogle-regular text-xl text-light mt20 mb0"><?= $venueCount ?> Venues</h2>
+            <h2 class="bbh-bogle-regular text-xl text-light mt20 mb0"><?= $venueCount ?> Venue<?= $venueCount > 1 ? 's' : '' ?></h2>
             <p class="lead text-light">in</p>
-            <h2 class="bbh-bogle-regular text-xl text-light mt0"><?= $countryCount ?> Countries</h2>
+            <h2 class="bbh-bogle-regular text-xl text-light mt0"><?= $countryCount ?> Countr<?= $countryCount > 1 ? 'ies' : 'y' ?></h2>
         </div>
         <div class="col-md-3"></div>
     </div>
