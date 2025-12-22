@@ -53,7 +53,9 @@ class OpenMicAdminController extends Controller implements EntityManagerAwareInt
                 $openMic = $this->openMicService->createFromFormData($data, $user);
                 $this->getEntityManager()->persist($openMic);
                 $this->getEntityManager()->flush();
-                $body = $this->getView()->render('app::open-mic-created');
+                $body = $this->getView()->render('app::open-mic-created', [
+                    'urlSlug' => $openMic->getUrlSlug(),
+                ]);
             } else {
                 $message = [$this->getTranslator()->translate('There were problems submitting your form'), 'danger'];
                 $body = $this->getView()->render('app::create-open-mic', [
