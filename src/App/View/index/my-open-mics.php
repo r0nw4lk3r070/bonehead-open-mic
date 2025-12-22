@@ -24,9 +24,12 @@
                 </div>
             <?php } else { ?>
                 <div class="card p10">
-                    <h3>Your open Mics</h3>
+                    <h3 class="mb20">Your open Mics</h3>
                     <?php foreach ($organised as $openMic) { ?>
-                        <p class="lead"><?= $openMic->getName()?></p>
+                        <p class="lead pl5">
+                            <?= $openMic->getName()?>
+                            <a href="" class="btn btn-primary pull-right">Admin</a>
+                        </p>
                     <?php } ?>
                 </div>
             <?php } ?>
