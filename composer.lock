@@ -331,16 +331,16 @@
         },
         {
             "name": "delboy1978uk/bone-address",
-            "version": "v2.2.0",
+            "version": "v2.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/delboy1978uk/bone-address.git",
-                "reference": "83f7fb4bd83e5d5d85e0591abce216bd8d72c30c"
+                "reference": "4cb49fb578ab775348b72acdaec4a8a09600b553"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/delboy1978uk/bone-address/zipball/83f7fb4bd83e5d5d85e0591abce216bd8d72c30c",
-                "reference": "83f7fb4bd83e5d5d85e0591abce216bd8d72c30c",
+                "url": "https://api.github.com/repos/delboy1978uk/bone-address/zipball/4cb49fb578ab775348b72acdaec4a8a09600b553",
+                "reference": "4cb49fb578ab775348b72acdaec4a8a09600b553",
                 "shasum": ""
             },
             "require": {
@@ -370,9 +370,9 @@
             "description": "Address package for Bone Framework",
             "support": {
                 "issues": "https://github.com/delboy1978uk/bone-address/issues",
-                "source": "https://github.com/delboy1978uk/bone-address/tree/v2.2.0"
+                "source": "https://github.com/delboy1978uk/bone-address/tree/v2.2.2"
             },
-            "time": "2025-12-22T00:05:52+00:00"
+            "time": "2025-12-22T12:25:52+00:00"
         },
         {
             "name": "delboy1978uk/bone-console",
@@ -3254,12 +3254,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-diactoros.git",
-                "reference": "3edab4a986488310544ba09109a8b7a68d23f428"
+                "reference": "6ad60946b48cc43436254cd1030518333aa71b1b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-diactoros/zipball/3edab4a986488310544ba09109a8b7a68d23f428",
-                "reference": "3edab4a986488310544ba09109a8b7a68d23f428",
+                "url": "https://api.github.com/repos/laminas/laminas-diactoros/zipball/6ad60946b48cc43436254cd1030518333aa71b1b",
+                "reference": "6ad60946b48cc43436254cd1030518333aa71b1b",
                 "shasum": ""
             },
             "require": {
@@ -3335,7 +3335,7 @@
                     "type": "community_bridge"
                 }
             ],
-            "time": "2025-11-17T02:50:52+00:00"
+            "time": "2025-12-22T00:34:32+00:00"
         },
         {
             "name": "laminas/laminas-escaper",
@@ -3343,12 +3343,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-escaper.git",
-                "reference": "24f38afc88220b0cf9fc4448c13b6c51e0b2891e"
+                "reference": "a28a3859ceaf4f1e2be63346cb85ded4e86594b5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-escaper/zipball/24f38afc88220b0cf9fc4448c13b6c51e0b2891e",
-                "reference": "24f38afc88220b0cf9fc4448c13b6c51e0b2891e",
+                "url": "https://api.github.com/repos/laminas/laminas-escaper/zipball/a28a3859ceaf4f1e2be63346cb85ded4e86594b5",
+                "reference": "a28a3859ceaf4f1e2be63346cb85ded4e86594b5",
                 "shasum": ""
             },
             "require": {
@@ -3397,7 +3397,7 @@
                     "type": "community_bridge"
                 }
             ],
-            "time": "2025-12-02T18:45:47+00:00"
+            "time": "2025-12-22T02:43:15+00:00"
         },
         {
             "name": "laminas/laminas-filter",
@@ -3405,12 +3405,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-filter.git",
-                "reference": "22c8006f3367cfe9e4cdf501cb12d4e84a52741e"
+                "reference": "d009fc6b45ebc4faeac0ada45bcc6cce33ecd689"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-filter/zipball/22c8006f3367cfe9e4cdf501cb12d4e84a52741e",
-                "reference": "22c8006f3367cfe9e4cdf501cb12d4e84a52741e",
+                "url": "https://api.github.com/repos/laminas/laminas-filter/zipball/d009fc6b45ebc4faeac0ada45bcc6cce33ecd689",
+                "reference": "d009fc6b45ebc4faeac0ada45bcc6cce33ecd689",
                 "shasum": ""
             },
             "require": {
@@ -3478,7 +3478,7 @@
                     "type": "community_bridge"
                 }
             ],
-            "time": "2025-12-02T18:07:46+00:00"
+            "time": "2025-12-22T00:29:55+00:00"
         },
         {
             "name": "laminas/laminas-httphandlerrunner",
@@ -3486,12 +3486,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-httphandlerrunner.git",
-                "reference": "b040cf19d08e609aa013fb56a511bc236f8a7cdb"
+                "reference": "fcec6149a4f0ce98c9778404445113363da118f9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-httphandlerrunner/zipball/b040cf19d08e609aa013fb56a511bc236f8a7cdb",
-                "reference": "b040cf19d08e609aa013fb56a511bc236f8a7cdb",
+                "url": "https://api.github.com/repos/laminas/laminas-httphandlerrunner/zipball/fcec6149a4f0ce98c9778404445113363da118f9",
+                "reference": "fcec6149a4f0ce98c9778404445113363da118f9",
                 "shasum": ""
             },
             "require": {
@@ -3546,7 +3546,7 @@
                     "type": "community_bridge"
                 }
             ],
-            "time": "2025-11-17T01:05:19+00:00"
+            "time": "2025-12-22T02:38:17+00:00"
         },
         {
             "name": "laminas/laminas-i18n",
@@ -3721,12 +3721,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-stdlib.git",
-                "reference": "11c59d25ceaacd5d17e3229d8122a0922b55cd41"
+                "reference": "55d5e3efe3caf4a29ecd4e086b53ca31a5c86f28"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-stdlib/zipball/11c59d25ceaacd5d17e3229d8122a0922b55cd41",
-                "reference": "11c59d25ceaacd5d17e3229d8122a0922b55cd41",
+                "url": "https://api.github.com/repos/laminas/laminas-stdlib/zipball/55d5e3efe3caf4a29ecd4e086b53ca31a5c86f28",
+                "reference": "55d5e3efe3caf4a29ecd4e086b53ca31a5c86f28",
                 "shasum": ""
             },
             "require": {
@@ -3773,7 +3773,7 @@
                     "type": "community_bridge"
                 }
             ],
-            "time": "2025-11-17T02:06:26+00:00"
+            "time": "2025-12-22T01:15:29+00:00"
         },
         {
             "name": "laminas/laminas-translator",
@@ -3781,12 +3781,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-translator.git",
-                "reference": "593ea34eb45dcf2622b1c6c9142460385b4bb5c7"
+                "reference": "c2d4854fde059d3c0bb771aaf42c0ac2a00eeb96"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-translator/zipball/593ea34eb45dcf2622b1c6c9142460385b4bb5c7",
-                "reference": "593ea34eb45dcf2622b1c6c9142460385b4bb5c7",
+                "url": "https://api.github.com/repos/laminas/laminas-translator/zipball/c2d4854fde059d3c0bb771aaf42c0ac2a00eeb96",
+                "reference": "c2d4854fde059d3c0bb771aaf42c0ac2a00eeb96",
                 "shasum": ""
             },
             "require": {
@@ -3827,7 +3827,7 @@
                     "type": "community_bridge"
                 }
             ],
-            "time": "2025-11-17T01:58:10+00:00"
+            "time": "2025-12-22T02:36:45+00:00"
         },
         {
             "name": "laminas/laminas-uri",
@@ -3894,12 +3894,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-validator.git",
-                "reference": "eb972023dfdad6ba87482ccaa3c9e937686ea759"
+                "reference": "930ef4c64b22ff2b640c99be98eca5763217c837"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-validator/zipball/eb972023dfdad6ba87482ccaa3c9e937686ea759",
-                "reference": "eb972023dfdad6ba87482ccaa3c9e937686ea759",
+                "url": "https://api.github.com/repos/laminas/laminas-validator/zipball/930ef4c64b22ff2b640c99be98eca5763217c837",
+                "reference": "930ef4c64b22ff2b640c99be98eca5763217c837",
                 "shasum": ""
             },
             "require": {
@@ -3964,7 +3964,7 @@
                     "type": "community_bridge"
                 }
             ],
-            "time": "2025-12-15T10:21:07+00:00"
+            "time": "2025-12-22T00:44:43+00:00"
         },
         {
             "name": "lcobucci/clock",
@@ -10511,12 +10511,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/utils.git",
-                "reference": "baa7cb7cb24338cc015229b207573c8cdc3388a3"
+                "reference": "c99059c0315591f1a0db7ad6002000288ab8dc72"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/utils/zipball/baa7cb7cb24338cc015229b207573c8cdc3388a3",
-                "reference": "baa7cb7cb24338cc015229b207573c8cdc3388a3",
+                "url": "https://api.github.com/repos/nette/utils/zipball/c99059c0315591f1a0db7ad6002000288ab8dc72",
+                "reference": "c99059c0315591f1a0db7ad6002000288ab8dc72",
                 "shasum": ""
             },
             "require": {
@@ -10591,9 +10591,9 @@
             ],
             "support": {
                 "issues": "https://github.com/nette/utils/issues",
-                "source": "https://github.com/nette/utils/tree/master"
+                "source": "https://github.com/nette/utils/tree/v4.1.1"
             },
-            "time": "2025-12-01T17:42:36+00:00"
+            "time": "2025-12-22T12:14:32+00:00"
         },
         {
             "name": "ondram/ci-detector",
@@ -14792,12 +14792,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/var-dumper.git",
-                "reference": "3aeea6769f018a1dbb63836a73db5b6ce33ff0d9"
+                "reference": "49cf2246537292d33eed9dd290792a373408b160"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/var-dumper/zipball/3aeea6769f018a1dbb63836a73db5b6ce33ff0d9",
-                "reference": "3aeea6769f018a1dbb63836a73db5b6ce33ff0d9",
+                "url": "https://api.github.com/repos/symfony/var-dumper/zipball/49cf2246537292d33eed9dd290792a373408b160",
+                "reference": "49cf2246537292d33eed9dd290792a373408b160",
                 "shasum": ""
             },
             "require": {
@@ -14871,7 +14871,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-12-18T11:42:05+00:00"
+            "time": "2025-12-22T07:45:42+00:00"
         },
         {
             "name": "symfony/yaml",

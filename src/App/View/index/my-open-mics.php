@@ -20,17 +20,18 @@
                 <div class="card p10 text-center">
                     <p class="lead"><?= $this->t('You do not organise an open mic.') ?></p>
                     <br>
-                    <a href="/open-mic/create" class="btn btn-success"><?= $this->t('Start an Open Mic') ?></a>
+                    <a href="<?= $this->l()?>/open-mic/create" class="btn btn-success"><?= $this->t('Start an Open Mic') ?></a>
                 </div>
             <?php } else { ?>
                 <div class="card p10">
-                    <h3 class="mb20">Your open Mics</h3>
+                    <h3 class="mb20"><?= $this->t('Your open Mics')?></h3>
                     <?php foreach ($organised as $openMic) { ?>
                         <p class="lead pl5">
                             <?= $openMic->getName()?>
-                            <a href="" class="btn btn-primary pull-right">Admin</a>
+                            <a href="<?= $this->l()?>/open-mic/admin/<?= $openMic->getId()?>" class="btn btn-primary pull-right"><?= $this->t('Admin')?></a>
                         </p>
                     <?php } ?>
+                    <a href="<?= $this->l()?>/open-mic/create"><?= $this->t('Create another open mic')?></a>
                 </div>
             <?php } ?>
         </div>

@@ -40,7 +40,9 @@ class OpenMicAdminController extends Controller implements EntityManagerAwareInt
 
     public function create(ServerRequestInterface $request): ResponseInterface
     {
+        $message = null;
         $form = new OpenMicForm('new-open-mic');
+        $user = $request->getAttribute('user');
 
         if ($request->getMethod() === 'POST') {
             $post = $request->getParsedBody();
@@ -48,13 +50,23 @@ class OpenMicAdminController extends Controller implements EntityManagerAwareInt
 
             if ($form->isValid()) {
                 $data = $form->getValues();
-                $openMic = $this->openMicService->createFromFormData($data);
+                $openMic = $this->openMicService->createFromFormData($data, $user);
+                $this->getEntityManager()->persist($openMic);
+                $this->getEntityManager()->flush();
+                $body = $this->getView()->render('app::open-mic-created');
+            } else {
+                $message = [$this->getTranslator()->translate('There were problems submitting your form'), 'danger'];
+                $body = $this->getView()->render('app::create-open-mic', [
+                    'form' => $form->render(),
+                    'message' => $message,
+                ]);
             }
+        } else {
+            $body = $this->getView()->render('app::create-open-mic', [
+                'form' => $form->render(),
+                'message' => $message,
+            ]);
         }
-
-        $body = $this->getView()->render('app::create-open-mic', [
-            'form' => $form->render()
-        ]);
 
         return new HtmlResponse($body, 200, ['layout' => 'layouts::admin']);
     }

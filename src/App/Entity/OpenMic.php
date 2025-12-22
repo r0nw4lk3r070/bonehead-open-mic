@@ -25,7 +25,7 @@ class OpenMic
     #[Visibility('all')]
     private string $description = '';
 
-    #[ORM\ManyToOne(targetEntity: Venue::class)]
+    #[ORM\ManyToOne(targetEntity: Venue::class, cascade: ['persist'])]
     private Venue $venue;
 
     use HasUser;
