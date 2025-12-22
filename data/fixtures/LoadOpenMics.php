@@ -25,11 +25,13 @@ class LoadOpenMics implements FixtureInterface
         $openMic->setName('Leuven Open Mic');
         $openMic->setDescription('Come along and sing a song!');
         $openMic->setUser($user);
+        $openMic->setUrlSlug('leuven-open-mic');
 
         $venue = new Venue();
         $venue->setName('Café De Fiere Margriet');
         $venue->setDescription('The heart of music in the heart of Leuven');
         $venue->setUser($user);
+        $venue->setUrlSlug('cafe-de-fiere-margriet');
 
         $address = new Address();
         $address->setAdd1('Margarethaplein 11');
@@ -51,11 +53,13 @@ class LoadOpenMics implements FixtureInterface
         $openMic->setName('Southside Sessions');
         $openMic->setDescription('Come on doon an gies a tune!');
         $openMic->setUser($user);
+        $openMic->setUrlSlug('southside-sessions');
 
         $venue = new Venue();
         $venue->setName('Linen 1906');
         $venue->setDescription('Live music in Shawlands, the southside of Glasgow, Scotland');
         $venue->setUser($user);
+        $venue->setUrlSlug('linen-1906');
 
         $address = new Address();
         $address->setAdd1('1110 Pollokshaws Road');

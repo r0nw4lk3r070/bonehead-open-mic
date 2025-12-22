@@ -8,6 +8,7 @@ use Bone\Address\Traits\HasManyToOneAddress;
 use Bone\BoneDoctrine\Attributes\Visibility;
 use Bone\BoneDoctrine\Traits\HasId;
 use Bone\BoneDoctrine\Traits\HasName;
+use Bone\BoneDoctrine\Traits\HasURLSlug;
 use Del\Form\Field\Attributes\Field;
 use Del\Form\Traits\HasFormFields;
 use Del\Traits\HasUser;
@@ -28,6 +29,7 @@ class Venue
 
     use HasUser;
     use HasManyToOneAddress;
+    use HasURLSlug;
 
     public function getDescription(): string
     {
