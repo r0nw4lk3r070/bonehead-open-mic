@@ -8,6 +8,7 @@ use Bone\BoneDoctrine\Attributes\Visibility;
 use Bone\BoneDoctrine\Traits\HasId;
 use Bone\BoneDoctrine\Traits\HasName;
 use Bone\BoneDoctrine\Traits\HasURLSlug;
+use DateTimeInterface;
 use Del\Form\Field\Attributes\Field;
 use Del\Form\Traits\HasFormFields;
 use Del\Traits\HasUser;
@@ -37,6 +38,9 @@ class OpenMic
 
     #[ORM\Column(type: 'string', length: 3, nullable: true)]
     private ?string $day = '';
+
+    #[ORM\Column(type: 'time', length: 3, nullable: true)]
+    private ?DateTimeInterface $startTime = null;
 
     #[ORM\Column(type: 'float', precision: 5, scale: 2, nullable: true)]
     private ?float $duration = null;
