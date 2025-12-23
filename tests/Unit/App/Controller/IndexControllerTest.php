@@ -11,6 +11,7 @@ use Bone\Server\SiteConfig;
 use Bone\View\ViewEngine;
 use Bone\View\ViewEngineInterface;
 use Codeception\Test\Unit;
+use Doctrine\ORM\EntityManagerInterface;
 use Laminas\Diactoros\ServerRequest;
 use Laminas\Diactoros\Uri;
 use Laminas\I18n\Translator\Translator;
@@ -37,7 +38,9 @@ class IndexControllerTest extends Unit
         $view->expects($this->any())->method('render')->willReturn('x');
         $translator = $this->getMockBuilder(Translator::class)->getMock();
         $site = $this->getMockBuilder(SiteConfig::class)->disableOriginalConstructor()->getMock();
+        $em = $this->getMockBuilder(EntityManagerInterface::class)->getMock();
 
+        $container[EntityManagerInterface::class] = $em;
         $container[Router::class] = $router;
         $container[SiteConfig::class] = $site;
         $container[Translator::class] = $translator;
