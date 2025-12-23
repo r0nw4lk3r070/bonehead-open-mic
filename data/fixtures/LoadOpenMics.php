@@ -26,6 +26,10 @@ class LoadOpenMics implements FixtureInterface
         $openMic->setDescription('Come along and sing a song!');
         $openMic->setUser($user);
         $openMic->setUrlSlug('leuven-open-mic');
+        $openMic->setRecurrence('W');
+        $openMic->setDay('TUE');
+        $openMic->setStartTime(\DateTime::createFromFormat('H:i', '21:00'));
+        $openMic->setDuration(3);
 
         $venue = new Venue();
         $venue->setName('Café De Fiere Margriet');
@@ -56,6 +60,8 @@ class LoadOpenMics implements FixtureInterface
         $openMic->setUrlSlug('southside-sessions');
         $openMic->setRecurrence('W');
         $openMic->setDay('SUN');
+        $openMic->setStartTime(\DateTime::createFromFormat('H:i', '20:00'));
+        $openMic->setDuration(3);
 
         $venue = new Venue();
         $venue->setName('Linen 1906');

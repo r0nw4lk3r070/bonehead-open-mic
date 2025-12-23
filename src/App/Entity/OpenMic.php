@@ -85,6 +85,26 @@ class OpenMic
         $this->recurrence = $recurrence;
     }
 
+    public function getDuration(): ?float
+    {
+        return $this->duration;
+    }
+
+    public function setDuration(?float $duration): void
+    {
+        $this->duration = $duration;
+    }
+
+    public function getStartTime(): ?DateTimeInterface
+    {
+        return $this->startTime;
+    }
+
+    public function setStartTime(?DateTimeInterface $startTime): void
+    {
+        $this->startTime = $startTime;
+    }
+
     public function toArray(): array
     {
         return [
