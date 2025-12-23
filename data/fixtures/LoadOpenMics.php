@@ -54,6 +54,8 @@ class LoadOpenMics implements FixtureInterface
         $openMic->setDescription('Come on doon an gies a tune!');
         $openMic->setUser($user);
         $openMic->setUrlSlug('southside-sessions');
+        $openMic->setRecurrence('W');
+        $openMic->setDay('SUN');
 
         $venue = new Venue();
         $venue->setName('Linen 1906');

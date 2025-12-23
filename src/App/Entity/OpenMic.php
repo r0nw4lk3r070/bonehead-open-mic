@@ -32,6 +32,15 @@ class OpenMic
     use HasUser;
     use HasURLSlug;
 
+    #[ORM\Column(type: 'string', length: 2, nullable: true)]
+    private ?string $recurrence = '';
+
+    #[ORM\Column(type: 'string', length: 3, nullable: true)]
+    private ?string $day = '';
+
+    #[ORM\Column(type: 'float', precision: 5, scale: 2, nullable: true)]
+    private ?float $duration = null;
+
     public function getDescription(): string
     {
         return $this->description;
@@ -52,12 +61,34 @@ class OpenMic
         $this->venue = $venue;
     }
 
+    public function getDay(): string
+    {
+        return $this->day;
+    }
+
+    public function setDay(string $day): void
+    {
+        $this->day = $day;
+    }
+
+    public function getRecurrence(): string
+    {
+        return $this->recurrence;
+    }
+
+    public function setRecurrence(string $recurrence): void
+    {
+        $this->recurrence = $recurrence;
+    }
+
     public function toArray(): array
     {
         return [
             'name' => $this->name,
             'description' => $this->description,
             'venue' => $this->venue->toArray(),
+            'recurrence' => $this->recurrence,
+            'day' => $this->day,
         ];
     }
 }
