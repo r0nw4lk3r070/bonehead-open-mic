@@ -18,16 +18,20 @@ class OpenMicController extends Controller implements EntityManagerAwareInterfac
     use HasEntityManagerTrait;
 
     public function __construct(
-        private OpenMicService $openMicService,
+        private OpenMicService $openMicService
     ) {}
 
     public function openMicProfile(ServerRequestInterface $request): ResponseInterface
     {
         $openMic = $request->getAttribute(OpenMic::class);
         $user = $request->getAttribute('user');
+        $events = $this->openMicService->getEvents($openMic);
+        $nextEvent = array_shift($events);
         $body = $this->getView()->render('app::open-mic-profile', [
             'openMic' => $openMic,
             'user' => $user,
+            'nextEvent' => $nextEvent,
+            'events' => $events
         ]);
 
         return new HtmlResponse($body);

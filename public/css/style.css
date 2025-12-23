@@ -158,3 +158,20 @@ form#profile label {
   border-radius: 20px;
 }
 
+.calendar {
+  background-color: whitesmoke;
+  border-radius: 10px;
+}
+
+.calendar-top {
+  background-color: orangered;
+  color: whitesmoke;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.calendar span.day {
+  font-size: 2em;
+}

@@ -27,7 +27,7 @@ class LoadOpenMics implements FixtureInterface
         $openMic->setUser($user);
         $openMic->setUrlSlug('leuven-open-mic');
         $openMic->setRecurrence('W');
-        $openMic->setDay('TUE');
+        $openMic->setDay('Tue');
         $openMic->setStartTime(\DateTime::createFromFormat('H:i', '21:00'));
         $openMic->setDuration(3);
 
@@ -59,7 +59,7 @@ class LoadOpenMics implements FixtureInterface
         $openMic->setUser($user);
         $openMic->setUrlSlug('southside-sessions');
         $openMic->setRecurrence('W');
-        $openMic->setDay('SUN');
+        $openMic->setDay('Sun');
         $openMic->setStartTime(\DateTime::createFromFormat('H:i', '20:00'));
         $openMic->setDuration(3);
 

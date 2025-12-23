@@ -529,16 +529,16 @@
         },
         {
             "name": "delboy1978uk/bone-doctrine",
-            "version": "v2.14.6",
+            "version": "v2.14.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/delboy1978uk/bone-doctrine.git",
-                "reference": "4f4ab40f8f7a327d959b1c3951899077c8974c80"
+                "reference": "947e471a1f8100d3e53901b97d54d99cdf5ec1f3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/delboy1978uk/bone-doctrine/zipball/4f4ab40f8f7a327d959b1c3951899077c8974c80",
-                "reference": "4f4ab40f8f7a327d959b1c3951899077c8974c80",
+                "url": "https://api.github.com/repos/delboy1978uk/bone-doctrine/zipball/947e471a1f8100d3e53901b97d54d99cdf5ec1f3",
+                "reference": "947e471a1f8100d3e53901b97d54d99cdf5ec1f3",
                 "shasum": ""
             },
             "require": {
@@ -577,9 +577,9 @@
             "description": "Doctrine functionality for Bone Framework",
             "support": {
                 "issues": "https://github.com/delboy1978uk/bone-doctrine/issues",
-                "source": "https://github.com/delboy1978uk/bone-doctrine/tree/v2.14.6"
+                "source": "https://github.com/delboy1978uk/bone-doctrine/tree/v2.14.8"
             },
-            "time": "2025-11-06T14:29:27+00:00"
+            "time": "2025-12-23T15:41:38+00:00"
         },
         {
             "name": "delboy1978uk/bone-firewall",
@@ -1882,16 +1882,16 @@
         },
         {
             "name": "delboy1978uk/user",
-            "version": "v4.11.4",
+            "version": "v4.11.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/delboy1978uk/user.git",
-                "reference": "ab7dd8b2aa8fc3c91846c6564c53042095eac801"
+                "reference": "94802ffdecd8a2f5a847428432efa07f7f4a851e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/delboy1978uk/user/zipball/ab7dd8b2aa8fc3c91846c6564c53042095eac801",
-                "reference": "ab7dd8b2aa8fc3c91846c6564c53042095eac801",
+                "url": "https://api.github.com/repos/delboy1978uk/user/zipball/94802ffdecd8a2f5a847428432efa07f7f4a851e",
+                "reference": "94802ffdecd8a2f5a847428432efa07f7f4a851e",
                 "shasum": ""
             },
             "require": {
@@ -1924,9 +1924,9 @@
             "description": "A persistable user object",
             "support": {
                 "issues": "https://github.com/delboy1978uk/user/issues",
-                "source": "https://github.com/delboy1978uk/user/tree/v4.11.4"
+                "source": "https://github.com/delboy1978uk/user/tree/v4.11.5"
             },
-            "time": "2025-11-05T16:46:41+00:00"
+            "time": "2025-12-23T15:41:13+00:00"
         },
         {
             "name": "doctrine/collections",
@@ -4409,12 +4409,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/uri.git",
-                "reference": "453ffd36cfaeb7387e285599ef7d38235b9ab89b"
+                "reference": "344ecbfa945e8ad2aaa1dd0decc0d1613f566397"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/uri/zipball/453ffd36cfaeb7387e285599ef7d38235b9ab89b",
-                "reference": "453ffd36cfaeb7387e285599ef7d38235b9ab89b",
+                "url": "https://api.github.com/repos/thephpleague/uri/zipball/344ecbfa945e8ad2aaa1dd0decc0d1613f566397",
+                "reference": "344ecbfa945e8ad2aaa1dd0decc0d1613f566397",
                 "shasum": ""
             },
             "require": {
@@ -4500,7 +4500,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-12-20T20:40:17+00:00"
+            "time": "2025-12-22T16:06:13+00:00"
         },
         {
             "name": "league/uri-interfaces",
@@ -5985,12 +5985,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/cache.git",
-                "reference": "92b7d4f220c30beffd9884ee6effcdf14df08bbc"
+                "reference": "ea0e3022338a3189b02a3360e3478210cbf65844"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/cache/zipball/92b7d4f220c30beffd9884ee6effcdf14df08bbc",
-                "reference": "92b7d4f220c30beffd9884ee6effcdf14df08bbc",
+                "url": "https://api.github.com/repos/symfony/cache/zipball/ea0e3022338a3189b02a3360e3478210cbf65844",
+                "reference": "ea0e3022338a3189b02a3360e3478210cbf65844",
                 "shasum": ""
             },
             "require": {
@@ -6081,7 +6081,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-12-19T10:00:43+00:00"
+            "time": "2025-12-23T14:50:43+00:00"
         },
         {
             "name": "symfony/cache-contracts",
@@ -6170,12 +6170,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/console.git",
-                "reference": "b2683d6840533d658950a0db5c819fc012203157"
+                "reference": "732a9ca6cd9dfd940c639062d5edbde2f6727fb6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/console/zipball/b2683d6840533d658950a0db5c819fc012203157",
-                "reference": "b2683d6840533d658950a0db5c819fc012203157",
+                "url": "https://api.github.com/repos/symfony/console/zipball/732a9ca6cd9dfd940c639062d5edbde2f6727fb6",
+                "reference": "732a9ca6cd9dfd940c639062d5edbde2f6727fb6",
                 "shasum": ""
             },
             "require": {
@@ -6260,7 +6260,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-12-16T08:02:06+00:00"
+            "time": "2025-12-23T14:50:43+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -8589,12 +8589,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/Behat/Gherkin.git",
-                "reference": "e26037937dfd48528746764dd870bc5d0836665f"
+                "reference": "74c6d6a3137b3b157955aa79cc0a588b65762678"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Behat/Gherkin/zipball/e26037937dfd48528746764dd870bc5d0836665f",
-                "reference": "e26037937dfd48528746764dd870bc5d0836665f",
+                "url": "https://api.github.com/repos/Behat/Gherkin/zipball/74c6d6a3137b3b157955aa79cc0a588b65762678",
+                "reference": "74c6d6a3137b3b157955aa79cc0a588b65762678",
                 "shasum": ""
             },
             "require": {
@@ -8602,7 +8602,7 @@
                 "php": ">=8.1 <8.6"
             },
             "require-dev": {
-                "cucumber/gherkin-monorepo": "dev-gherkin-v37.0.0",
+                "cucumber/gherkin-monorepo": "dev-gherkin-v37.0.1",
                 "friendsofphp/php-cs-fixer": "^3.77",
                 "mikey179/vfsstream": "^1.6",
                 "phpstan/extension-installer": "^1",
@@ -8665,7 +8665,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-12-08T16:12:58+00:00"
+            "time": "2025-12-23T08:26:52+00:00"
         },
         {
             "name": "boneframework/generator",
@@ -9242,16 +9242,16 @@
         },
         {
             "name": "codeception/module-rest",
-            "version": "3.4.1",
+            "version": "3.4.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Codeception/module-rest.git",
-                "reference": "5db3a2e62ce6948d1822709c034a22fa1b1f2309"
+                "reference": "596817fcb5a603f6f55306f67f9eb84943df8998"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Codeception/module-rest/zipball/5db3a2e62ce6948d1822709c034a22fa1b1f2309",
-                "reference": "5db3a2e62ce6948d1822709c034a22fa1b1f2309",
+                "url": "https://api.github.com/repos/Codeception/module-rest/zipball/596817fcb5a603f6f55306f67f9eb84943df8998",
+                "reference": "596817fcb5a603f6f55306f67f9eb84943df8998",
                 "shasum": ""
             },
             "require": {
@@ -9260,13 +9260,13 @@
                 "ext-dom": "*",
                 "ext-json": "*",
                 "justinrainbow/json-schema": "^5.2.9 || ^6",
-                "php": "^8.1",
-                "softcreatr/jsonpath": "^0.8 || ^0.9 || ^0.10"
+                "php": "^8.2",
+                "softcreatr/jsonpath": "^0.8 || ^0.9 || ^0.10 || ^0.11 || ^1.0"
             },
             "require-dev": {
                 "codeception/lib-innerbrowser": "^3.0 | ^4.0",
                 "codeception/stub": "^4.0",
-                "codeception/util-universalframework": "^1.0",
+                "codeception/util-universalframework": "^2.0",
                 "ext-libxml": "*",
                 "ext-simplexml": "*"
             },
@@ -9296,9 +9296,9 @@
             ],
             "support": {
                 "issues": "https://github.com/Codeception/module-rest/issues",
-                "source": "https://github.com/Codeception/module-rest/tree/3.4.1"
+                "source": "https://github.com/Codeception/module-rest/tree/3.4.3"
             },
-            "time": "2025-03-25T23:04:38+00:00"
+            "time": "2025-12-22T14:13:56+00:00"
         },
         {
             "name": "codeception/module-webdriver",
@@ -14078,12 +14078,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/config.git",
-                "reference": "75b0d1131d172d40e0f288254b466b05bcae857f"
+                "reference": "706ee7d3fcbdb199306f33e7bdcc3bed84f57ec6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/config/zipball/75b0d1131d172d40e0f288254b466b05bcae857f",
-                "reference": "75b0d1131d172d40e0f288254b466b05bcae857f",
+                "url": "https://api.github.com/repos/symfony/config/zipball/706ee7d3fcbdb199306f33e7bdcc3bed84f57ec6",
+                "reference": "706ee7d3fcbdb199306f33e7bdcc3bed84f57ec6",
                 "shasum": ""
             },
             "require": {
@@ -14148,7 +14148,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-12-19T08:37:21+00:00"
+            "time": "2025-12-23T14:52:15+00:00"
         },
         {
             "name": "symfony/css-selector",
@@ -14225,12 +14225,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/dependency-injection.git",
-                "reference": "f2ee33cd0756ea8760cbb0c4449b856dafe1ad55"
+                "reference": "8975dc4a17391f1f4b2b5cecb0bb94ee98271b18"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/dependency-injection/zipball/f2ee33cd0756ea8760cbb0c4449b856dafe1ad55",
-                "reference": "f2ee33cd0756ea8760cbb0c4449b856dafe1ad55",
+                "url": "https://api.github.com/repos/symfony/dependency-injection/zipball/8975dc4a17391f1f4b2b5cecb0bb94ee98271b18",
+                "reference": "8975dc4a17391f1f4b2b5cecb0bb94ee98271b18",
                 "shasum": ""
             },
             "require": {
@@ -14298,7 +14298,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-12-19T08:56:11+00:00"
+            "time": "2025-12-23T14:52:15+00:00"
         },
         {
             "name": "symfony/dom-crawler",
@@ -14588,12 +14588,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/finder.git",
-                "reference": "efebf02e962cf39d2033e34933a7615a15732251"
+                "reference": "f5ac546dfdae09892fb317365605f8fe77fd509f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/finder/zipball/efebf02e962cf39d2033e34933a7615a15732251",
-                "reference": "efebf02e962cf39d2033e34933a7615a15732251",
+                "url": "https://api.github.com/repos/symfony/finder/zipball/f5ac546dfdae09892fb317365605f8fe77fd509f",
+                "reference": "f5ac546dfdae09892fb317365605f8fe77fd509f",
                 "shasum": ""
             },
             "require": {
@@ -14648,7 +14648,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-12-19T08:33:17+00:00"
+            "time": "2025-12-23T14:52:15+00:00"
         },
         {
             "name": "symfony/options-resolver",

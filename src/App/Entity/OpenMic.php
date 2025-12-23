@@ -105,6 +105,11 @@ class OpenMic
         $this->startTime = $startTime;
     }
 
+    public function isRecurring(): bool
+    {
+        return $this->recurrence !== null;
+    }
+
     public function toArray(): array
     {
         return [
