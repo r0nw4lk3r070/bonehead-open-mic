@@ -153,6 +153,9 @@ form#profile label {
 .text-xl {
   font-size: 4em;
 }
+.text-lg {
+  font-size: 2em;
+}
 
 #navsearch {
   border-radius: 20px;

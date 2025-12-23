@@ -26,9 +26,11 @@ $add = $venue->getAddress();
                             <?php
                             $today = new \DateTime();
                             if ($nextEvent->getStartTime()->format('Y-m-d') === $today->format('Y-m-d')) {?>
-                                <span class="time bbh-bogle-regular text-xl">
-                                    <?= $this->t('Tonight at') . ' ' .$nextEvent->getStartTime()->format('g:i A') ?>
-                                </span>
+
+                                <span class="flex-column bbh-bogle-regular text-xl"><?= $this->t('Tonight')?></span>
+                                <span class="flex-column text-lg">@</span>
+                                <span class="flex-column time bbh-bogle-regular text-xl"><?= $nextEvent->getStartTime()->format('g:i A') ?></span>
+
                             <?php } else { ?>
                             <span class="time bbh-bogle-regular text-xl"><?= $nextEvent->getStartTime()->format('g:i A') ?></span>
                             <p class="mb0 lead">
@@ -37,6 +39,9 @@ $add = $venue->getAddress();
                             <?php } ?>
                         </div>
                     </div>
+                    <button class="btn-success btn-lg">
+                        <?= $this->t('Details'); ?>
+                    </button>
                 </div>
             <?php } ?>
         </div>

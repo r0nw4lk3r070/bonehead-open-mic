@@ -12,6 +12,7 @@ class Event
     private Venue $venue;
     private DateTime $startTime;
     private bool $cancelled = false;
+    private bool $placeholder = false;
 
     public function isCancelled(): bool
     {
@@ -51,5 +52,15 @@ class Event
     public function setVenue(Venue $venue): void
     {
         $this->venue = $venue;
+    }
+
+    public function setPlaceholder(bool $placeholder): void
+    {
+        $this->placeholder = $placeholder;
+    }
+
+    public function isPlaceholder(): bool
+    {
+        return $this->placeholder;
     }
 }
