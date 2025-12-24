@@ -34,7 +34,7 @@ class OpenMic
     use HasURLSlug;
 
     #[ORM\Column(type: 'string', length: 2, nullable: true)]
-    private ?string $recurrence = '';
+    private ?string $recurrence = null;
 
     #[ORM\Column(type: 'string', length: 3, nullable: true)]
     private ?string $day = '';

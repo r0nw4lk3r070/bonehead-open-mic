@@ -6,13 +6,16 @@ use Bone\Address\Service\AddressService;
 use Bone\App\Controller\IndexController;
 use Bone\App\Controller\OpenMicAdminController;
 use Bone\App\Controller\OpenMicController;
+use Bone\App\Middleware\LiveNowMiddleware;
 use Bone\App\Middleware\OpenMicAdminMiddleware;
 use Bone\App\Middleware\OpenMicMiddleware;
+use Bone\App\Middleware\OptionalAdminMiddleware;
 use Bone\App\Middleware\OptionalUserMiddleware;
 use Bone\App\Service\OpenMicService;
 use Bone\App\Service\VenueService;
 use Bone\App\View\Extension\GoogleMap;
 use Bone\App\View\Extension\LoginNav;
+use Bone\App\View\Extension\NextEvent;
 use Bone\Contracts\Container\EntityRegistrationInterface;
 use Bone\Controller\Init;
 use Bone\Paseto\PasetoService;
@@ -71,6 +74,16 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
 
             return new OptionalUserMiddleware($session, $userService, $pasetoService);
         });
+
+        $c[OptionalAdminMiddleware::class] = $c->factory(function (Container $c) {
+            return new OptionalAdminMiddleware();
+        });
+
+        $c[LiveNowMiddleware::class] = $c->factory(function (Container $c) {
+            $em = $c->get(EntityManagerInterface::class);
+
+            return new LiveNowMiddleware($em);
+        });
     }
 
     public function addViews(): array
@@ -85,10 +98,12 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
     public function addViewExtensions(Container $c): array
     {
         $em = $c->get(EntityManagerInterface::class);
+        $openMicService = $c->get(OpenMicService::class);
         $loginNav = new LoginNav($em);
         $googleMap = new GoogleMap();
+        $nextEvent = new NextEvent($openMicService);
 
-        return [$loginNav, $googleMap];
+        return [$loginNav, $googleMap, $nextEvent];
     }
 
     public function addRoutes(Container $c, Router $router): Router
@@ -98,12 +113,14 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
         $openMicAdmin = new OpenMicAdminMiddleware($em);
         $sessionAuth = $c->get(SessionAuth::class);
         $optionalUser = $c->get(OptionalUserMiddleware::class);
-        $router->map('GET', '/', [IndexController::class, 'index']);
+        $optionalAdmin = $c->get(OptionalAdminMiddleware::class);
+        $liveNow = $c->get(LiveNowMiddleware::class);
+        $router->map('GET', '/', [IndexController::class, 'index'])->middleware($liveNow);
         $router->map('GET', '/search', [IndexController::class, 'search']);
         $router->map('GET', '/my-open-mics', [OpenMicAdminController::class, 'index'])->middleware($sessionAuth);
         $router->map('GET', '/open-mic/create', [OpenMicAdminController::class, 'create'])->middleware($sessionAuth);
         $router->map('POST', '/open-mic/create', [OpenMicAdminController::class, 'create'])->middleware($sessionAuth);
-        $router->map('GET', '/open-mic/{slug}', [OpenMicController::class, 'openMicProfile'])->middlewares([$openMic, $optionalUser]);
+        $router->map('GET', '/open-mic/{slug}', [OpenMicController::class, 'openMicProfile'])->middlewares([$openMic, $optionalUser, $optionalAdmin]);
 
         $router->group('/open-mic/{slug}/admin', function (RouteGroup $route) {
             $route->map('GET', '/', [OpenMicAdminController::class, 'admin']);

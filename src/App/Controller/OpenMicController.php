@@ -25,11 +25,12 @@ class OpenMicController extends Controller implements EntityManagerAwareInterfac
     {
         $openMic = $request->getAttribute(OpenMic::class);
         $user = $request->getAttribute('user');
-        $events = $this->openMicService->getEvents($openMic);
-        $nextEvent = array_shift($events);
+        $admin = $request->getAttribute('admin');
+
         $body = $this->getView()->render('app::open-mic-profile', [
             'openMic' => $openMic,
             'user' => $user,
+            'admin' => $admin,
             'nextEvent' => $nextEvent,
             'events' => $events
         ]);

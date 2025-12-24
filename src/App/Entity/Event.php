@@ -12,7 +12,8 @@ class Event
     private Venue $venue;
     private DateTime $startTime;
     private bool $cancelled = false;
-    private bool $placeholder = false;
+    private bool $placeholder = true;
+    private int $preCheckIn = 0;
 
     public function isCancelled(): bool
     {
@@ -62,5 +63,34 @@ class Event
     public function isPlaceholder(): bool
     {
         return $this->placeholder;
+    }
+
+    public function getPreCheckIn(): int
+    {
+        return $this->preCheckIn;
+    }
+
+    public function setPreCheckIn(int $preCheckIn): void
+    {
+        $this->preCheckIn = $preCheckIn;
+    }
+
+    public function canCheckIn(): bool
+    {
+        $now = new DateTime();
+        $isSameDay = $now->format('Y-m-d') === $this->startTime->format('Y-m-d');
+
+        if ($isSameDay && $this->cancelled === false) {
+            $checkInTime = clone $this->startTime;
+            $checkInTime->modify('-' . $this->preCheckIn . ' hours');
+            $endTime = clone $this->startTime;
+            $endTime->modify('+' . $this->openMic->getDuration() . ' hours');
+
+            if ($checkInTime < $now && $now < $endTime) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

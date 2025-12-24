@@ -26,6 +26,7 @@ class IndexController extends Controller implements EntityManagerAwareInterface
             return new RedirectResponse('/user/home');
         }
 
+        $liveNow = $request->getAttribute('liveNow');
         $em = $this->getEntityManager();
         $repo = $em->getRepository(Venue::class);
         $venueCount = $repo->count();
@@ -40,6 +41,7 @@ class IndexController extends Controller implements EntityManagerAwareInterface
         $body = $this->view->render('app::index', [
             'venueCount' => $venueCount,
             'countryCount' => $countryCount,
+            'liveNow' => $liveNow,
         ]);
 
         return new HtmlResponse($body);

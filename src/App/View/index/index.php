@@ -1,12 +1,12 @@
 <?php
 /** @var int $venueCount */
 /** @var int $countryCount */
+/** @var array $liveNow */
 ?>
 <div class="container">
     <div class="row mt-5">
         <div class="col-md-2"></div>
         <div class="col-md-8 text-center justify-content-center">
-<!--            <img src="/img/logo_std.png" alt="Open Mic" class="glow"/>-->
             <form action="" class="ui-widget">
                 <h1 class="bbh-bogle-regular text-xxl text-light "><?= $this->t('Find an Open Mic') ?></h1>
                 <input type="text" class="form-control form-control-lg" id="search" name="search" placeholder="<?= $this->t('Type a venue or location')?>" />
@@ -20,6 +20,15 @@
             <h2 class="bbh-bogle-regular text-xl text-light mt20 mb0"><?= $venueCount ?> Venue<?= $venueCount > 1 ? 's' : '' ?></h2>
             <p class="lead text-light">in</p>
             <h2 class="bbh-bogle-regular text-xl text-light mt0"><?= $countryCount ?> Countr<?= $countryCount > 1 ? 'ies' : 'y' ?></h2>
+        </div>
+        <div class="col-md-2"></div>
+    </div>
+    <div class="row mt-5">
+        <div class="col-md-2"></div>
+        <div class="col-md-8 text-center justify-content-center">
+            <?php if (count($liveNow)) { ?>
+            <h2 class="bbh-bogle-regular text-xl text-light mt0"><?= $this->t('Live right now') ?></h2>
+            <?php } ?>
         </div>
         <div class="col-md-2"></div>
     </div>
