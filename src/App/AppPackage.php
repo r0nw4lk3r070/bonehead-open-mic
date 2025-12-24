@@ -124,6 +124,8 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
 
         $router->group('/open-mic/{slug}/admin', function (RouteGroup $route) {
             $route->map('GET', '/', [OpenMicAdminController::class, 'admin']);
+            $route->map('GET', '/start-check-in', [OpenMicAdminController::class, 'createAndStartCheckIn']);
+            $route->map('GET', '/event/{id}/start-check-in', [OpenMicAdminController::class, 'startCheckIn']);
         })->middlewares([$sessionAuth, $openMic, $openMicAdmin]);
 
         return $router;

@@ -77,4 +77,14 @@ class OpenMicAdminController extends Controller implements EntityManagerAwareInt
         $body = $this->getView()->render('app::open-mic-admin', ['openMic' => $openMic]);
         return new HtmlResponse($body, 200, ['layout' => 'layouts::admin']);
     }
+
+    public function createAndtartCheckIn(ServerRequestInterface $request): ResponseInterface
+    {
+        return new HtmlResponse('CREATE AND START CHECK IN');
+    }
+
+    public function startCheckIn(ServerRequestInterface $request): ResponseInterface
+    {
+        return new HtmlResponse('START CHECK IN');
+    }
 }

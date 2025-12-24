@@ -55,11 +55,18 @@ if ($event) {
             <?= $this->t('No line up or artist check in is available.') ?>
         </p>
     <?php }
-        if ($isAdmin) { ?>
-            <a href="" class="btn btn-info">
+        if ($isAdmin && $event->isPlaceholder()) { ?>
+            <a href="/open-mic/<?= $openMic->getUrlSlug() ?>/admin/start-check-in" class="btn btn-info">
                 <?= \Del\Icon::LOCK ?>
                 <?= $this->t('Start artist check in') ?>
             </a>
+    <?php }
+
+    if ($isAdmin && !$event->isPlaceholder()) { ?>
+        <a href="/open-mic/<?= $openMic->getUrlSlug() ?>/admin/event/<?= $event->id ?>/start-check-in" class="btn btn-info">
+            <?= \Del\Icon::LOCK ?>
+            <?= $this->t('Start artist check in') ?>
+        </a>
     <?php } ?>
 </div>
 <?php }
