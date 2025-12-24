@@ -45,6 +45,9 @@ class OpenMic
     #[ORM\Column(type: 'float', precision: 5, scale: 2, nullable: true)]
     private ?float $duration = null;
 
+    #[ORM\Column(type: 'integer', length: 5)]
+    private int $preCheckIn = 0;
+
     public function getDescription(): string
     {
         return $this->description;
