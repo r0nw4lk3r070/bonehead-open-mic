@@ -24,17 +24,27 @@ $add = $venue->getAddress();
                         </div>
                         <div class="p-2 w-100 bd-highlight text-light text-center">
                             <?php
-                            $today = new \DateTime();
-                            if ($nextEvent->getStartTime()->format('Y-m-d') === $today->format('Y-m-d')) {?>
+                            $now = new \DateTime();
+                            $start = $nextEvent->getStartTime();
+                            $end = (clone $start)->modify('+' . $openMic->getDuration() .' hours');
+                            $isSameday = $start->format('Y-m-d') === $now->format('Y-m-d');
+                            $isLive = $start < $now && $now < $end;
 
-                                <span class="flex-column bbh-bogle-regular text-xl"><?= $this->t('Tonight')?></span>
+                            if ($isLive) { ?>
+                                <span class="flex-column bbh-bogle-regular text-xl"><?= $this->t('Live Now')?></span>
+                                <br>
+                                <span class="time bbh-bogle-regular text-xl"><?= $this->t('Until') . ' '
+                                    . $end->setTimezone($openMic->getVenue()->getAddress()->getCountry()->getTimezone())->format('g:i A') ?></span>
+                            <?php } elseif ($isSameday) { ?>
+
+                                <span class="flex-column bbh-bogle-regular text-xl"><?= $start->setTimezone($openMic->getVenue()->getAddress()->getCountry()->getTimezone())->format('H') > 17 ? $this->t('Tonight') : $this->t('Today')?></span>
                                 <span class="flex-column text-lg">@</span>
-                                <span class="flex-column time bbh-bogle-regular text-xl"><?= $nextEvent->getStartTime()->format('g:i A') ?></span>
+                                <span class="flex-column time bbh-bogle-regular text-xl"><?= $start->format('g:i A') ?></span>
 
                             <?php } else { ?>
-                            <span class="time bbh-bogle-regular text-xl"><?= $nextEvent->getStartTime()->format('g:i A') ?></span>
+                            <span class="time bbh-bogle-regular text-xl"><?= $start->format('g:i A') ?></span>
                             <p class="mb0 lead">
-                                <?= $nextEvent->getStartTime()->format('l jS \\of F') ?>
+                                <?= $start->format('l jS \\of F') ?>
                             </p>
                             <?php } ?>
                         </div>

@@ -1452,16 +1452,16 @@
         },
         {
             "name": "delboy1978uk/country",
-            "version": "v2.5.3",
+            "version": "v2.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/delboy1978uk/country.git",
-                "reference": "5fd2da29e086c0c67f8cd5748986588c74ca4d64"
+                "reference": "cf35981fc144caa82595013a85d04e822729d91d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/delboy1978uk/country/zipball/5fd2da29e086c0c67f8cd5748986588c74ca4d64",
-                "reference": "5fd2da29e086c0c67f8cd5748986588c74ca4d64",
+                "url": "https://api.github.com/repos/delboy1978uk/country/zipball/cf35981fc144caa82595013a85d04e822729d91d",
+                "reference": "cf35981fc144caa82595013a85d04e822729d91d",
                 "shasum": ""
             },
             "require": {
@@ -1477,7 +1477,8 @@
             "type": "library",
             "autoload": {
                 "psr-4": {
-                    "Del\\": "src/"
+                    "Del\\": "src/",
+                    "Tests\\": "tests/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -1493,9 +1494,9 @@
             "description": "A PHP library of countries and flags.",
             "support": {
                 "issues": "https://github.com/delboy1978uk/country/issues",
-                "source": "https://github.com/delboy1978uk/country/tree/v2.5.3"
+                "source": "https://github.com/delboy1978uk/country/tree/v2.6.0"
             },
-            "time": "2025-10-14T15:24:51+00:00"
+            "time": "2025-12-24T12:46:26+00:00"
         },
         {
             "name": "delboy1978uk/css",
@@ -5985,12 +5986,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/cache.git",
-                "reference": "ea0e3022338a3189b02a3360e3478210cbf65844"
+                "reference": "16043174d303125d945ca3bf6dc6fcc4eb83b0a1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/cache/zipball/ea0e3022338a3189b02a3360e3478210cbf65844",
-                "reference": "ea0e3022338a3189b02a3360e3478210cbf65844",
+                "url": "https://api.github.com/repos/symfony/cache/zipball/16043174d303125d945ca3bf6dc6fcc4eb83b0a1",
+                "reference": "16043174d303125d945ca3bf6dc6fcc4eb83b0a1",
                 "shasum": ""
             },
             "require": {
@@ -6081,7 +6082,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-12-23T14:50:43+00:00"
+            "time": "2025-12-23T17:59:11+00:00"
         },
         {
             "name": "symfony/cache-contracts",
@@ -10864,12 +10865,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpro/grumphp.git",
-                "reference": "b79c7cd4c4450a4c58fa725e77fea9d055cce098"
+                "reference": "d8253ca9515811ab073fdc952fdaabd80322f2b0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpro/grumphp/zipball/b79c7cd4c4450a4c58fa725e77fea9d055cce098",
-                "reference": "b79c7cd4c4450a4c58fa725e77fea9d055cce098",
+                "url": "https://api.github.com/repos/phpro/grumphp/zipball/d8253ca9515811ab073fdc952fdaabd80322f2b0",
+                "reference": "d8253ca9515811ab073fdc952fdaabd80322f2b0",
                 "shasum": ""
             },
             "require": {
@@ -10977,7 +10978,7 @@
                 "issues": "https://github.com/phpro/grumphp/issues",
                 "source": "https://github.com/phpro/grumphp/tree/v2.x"
             },
-            "time": "2025-12-05T09:32:03+00:00"
+            "time": "2025-12-24T07:15:00+00:00"
         },
         {
             "name": "phpstan/phpstan",
@@ -11856,12 +11857,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/Roave/SecurityAdvisories.git",
-                "reference": "a08c38341cd11dc1b1cb4fa87f65913c95908d73"
+                "reference": "11f7ca6b5f4e115b64cf9aa8af60c2211bfadf56"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Roave/SecurityAdvisories/zipball/a08c38341cd11dc1b1cb4fa87f65913c95908d73",
-                "reference": "a08c38341cd11dc1b1cb4fa87f65913c95908d73",
+                "url": "https://api.github.com/repos/Roave/SecurityAdvisories/zipball/11f7ca6b5f4e115b64cf9aa8af60c2211bfadf56",
+                "reference": "11f7ca6b5f4e115b64cf9aa8af60c2211bfadf56",
                 "shasum": ""
             },
             "conflict": {
@@ -11954,6 +11955,7 @@
                 "bvbmedia/multishop": "<2.0.39",
                 "bytefury/crater": "<6.0.2",
                 "cachethq/cachet": "<2.5.1",
+                "cadmium-org/cadmium-cms": "<=0.4.9",
                 "cakephp/cakephp": "<3.10.3|>=4,<4.0.10|>=4.1,<4.1.4|>=4.2,<4.2.12|>=4.3,<4.3.11|>=4.4,<4.4.10",
                 "cakephp/database": ">=4.2,<4.2.12|>=4.3,<4.3.11|>=4.4,<4.4.10",
                 "cardgate/magento2": "<2.0.33",
@@ -12280,7 +12282,7 @@
                 "leantime/leantime": "<3.3",
                 "lexik/jwt-authentication-bundle": "<2.10.7|>=2.11,<2.11.3",
                 "libreform/libreform": ">=2,<=2.0.8",
-                "librenms/librenms": "<25.11",
+                "librenms/librenms": "<25.12",
                 "liftkit/database": "<2.13.2",
                 "lightsaml/lightsaml": "<1.3.5",
                 "limesurvey/limesurvey": "<6.5.12",
@@ -12853,7 +12855,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-12-19T16:40:43+00:00"
+            "time": "2025-12-23T20:06:05+00:00"
         },
         {
             "name": "sebastian/cli-parser",

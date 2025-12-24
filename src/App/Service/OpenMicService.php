@@ -70,6 +70,7 @@ class OpenMicService extends RestService
     {
         $events = [];
         $date = new \DateTime();
+        $date->setTimezone($openMic->getVenue()->getAddress()->getCountry()->getTimezone());
         $startTime = $openMic->getStartTime();
         $date->setTime((int) $startTime->format('H'), (int) $startTime->format('i'));
 
