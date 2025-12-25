@@ -31,8 +31,6 @@ class OpenMicController extends Controller implements EntityManagerAwareInterfac
             'openMic' => $openMic,
             'user' => $user,
             'admin' => $admin,
-            'nextEvent' => $nextEvent,
-            'events' => $events
         ]);
 
         return new HtmlResponse($body);

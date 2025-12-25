@@ -35,7 +35,7 @@ if ($event) {
                 </span>
                 <span class="flex-column text-lg">@</span>
                 <span class="flex-column time bbh-bogle-regular text-xl">
-                    <?= $start->format('g:i A T') ?> <?= $start->getTimezone()->getOffset($start) ?>
+                    <?= $start->format('g:i A T') ?> 
                 </span>
 
             <?php } else { ?>
@@ -48,14 +48,15 @@ if ($event) {
     </div>
     <?php if ($event->isPlaceholder() === false && $event->canCheckIn()) { ?>
         <a class="btn btn-success btn-lg">
-            <?= $this->t('Details'); ?>
+            <?= $this->t('Lineup / Artist check in'); ?>
         </a>
-    <?php } else { ?>
+    <?php } else if ($isSameDay) { ?>
         <p class="lead text-light">
-            <?= $this->t('No line up or artist check in is available.') ?>
+            <?= $this->t('No line up or artist check in is available yet.') ?>
         </p>
     <?php }
-        if ($isAdmin && $event->isPlaceholder()) { ?>
+
+    if ($isAdmin && $event->isPlaceholder() && $isSameDay) { ?>
             <a href="/open-mic/<?= $openMic->getUrlSlug() ?>/admin/start-check-in" class="btn btn-info">
                 <?= \Del\Icon::LOCK ?>
                 <?= $this->t('Start artist check in') ?>

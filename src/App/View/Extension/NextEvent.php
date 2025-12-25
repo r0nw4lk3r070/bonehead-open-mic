@@ -40,9 +40,9 @@ class NextEvent implements ExtensionInterface
             $start = $nextEvent->getStartTime();
             $end = (clone $start)->modify('+' . $openMic->getDuration() .' hours');
             $timezone = $openMic->getVenue()->getAddress()->getCountry()->getTimezone();
+            $isSameDay = $start->format('Y-m-d') === $now->format('Y-m-d');
             $start->setTimezone($timezone);
             $end->setTimezone($timezone);
-            $isSameDay = $start->format('Y-m-d') === $now->format('Y-m-d');
             $isLive = $start < $now && $now < $end;
         }
 
