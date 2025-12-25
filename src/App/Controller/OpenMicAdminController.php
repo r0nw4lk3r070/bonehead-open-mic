@@ -11,6 +11,7 @@ use Bone\BoneDoctrine\EntityManagerAwareInterface;
 use Bone\BoneDoctrine\Traits\HasEntityManagerTrait;
 use Bone\Controller\Controller;
 use Bone\Http\Response\HtmlResponse;
+use Laminas\Diactoros\Response\RedirectResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
@@ -78,9 +79,18 @@ class OpenMicAdminController extends Controller implements EntityManagerAwareInt
         return new HtmlResponse($body, 200, ['layout' => 'layouts::admin']);
     }
 
-    public function createAndtartCheckIn(ServerRequestInterface $request): ResponseInterface
+    public function createAndStartCheckIn(ServerRequestInterface $request): ResponseInterface
     {
-        return new HtmlResponse('CREATE AND START CHECK IN');
+        $openMic = $request->getAttribute(OpenMic::class);
+        $event = $this->openMicService->getNextEvent($openMic);
+
+        if ($event) {
+            $event->setPlaceholder(false);
+            $this->getEntityManager()->persist($event);
+            $this->getEntityManager()->flush();
+        }
+
+        return new RedirectResponse('/open-mic/' . $openMic->getUrlSlug());
     }
 
     public function startCheckIn(ServerRequestInterface $request): ResponseInterface

@@ -35,7 +35,7 @@ if ($event) {
                 </span>
                 <span class="flex-column text-lg">@</span>
                 <span class="flex-column time bbh-bogle-regular text-xl">
-                    <?= $start->format('g:i A T') ?> 
+                    <?= $start->format('g:i A T') ?>
                 </span>
 
             <?php } else { ?>
@@ -64,7 +64,7 @@ if ($event) {
     <?php }
 
     if ($isAdmin && !$event->isPlaceholder()) { ?>
-        <a href="/open-mic/<?= $openMic->getUrlSlug() ?>/admin/event/<?= $event->id ?>/start-check-in" class="btn btn-info">
+        <a href="/open-mic/<?= $openMic->getUrlSlug() ?>/admin/event/<?= $event->getId() ?>/start-check-in" class="btn btn-info">
             <?= \Del\Icon::LOCK ?>
             <?= $this->t('Start artist check in') ?>
         </a>

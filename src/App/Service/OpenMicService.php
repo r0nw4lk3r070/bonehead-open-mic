@@ -9,7 +9,12 @@ use Bone\App\Entity\Event;
 use Bone\App\Entity\OpenMic;
 use Bone\App\Entity\Venue;
 use Bone\BoneDoctrine\Service\RestService;
+use DateTime;
+use DateTimeZone;
 use Del\Entity\UserInterface;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\EntityManagerInterface;
 
 
@@ -48,31 +53,78 @@ class OpenMicService extends RestService
         return $openMic;
     }
 
-    public function getEvents(OpenMic $openMic): array
+    public function getNextEvent(OpenMic $openMic): ?Event
+    {
+        $events = $this->getEvents($openMic);
+
+        return array_shift($events);
+    }
+
+    private function getUpcomingManagedEvents(OpenMic $openMic): array
+    {
+        $now = new DateTime('now', new DateTimeZone('UTC'));
+        $qb = $this->entityManager->getRepository(Event::class)->createQueryBuilder('e');
+        $qb->where('e.openMic = :openMic')->setParameter('openMic', $openMic);
+        $qb->andWhere('e.endTime >= :endTime')->setParameter('endTime', $now);
+
+        return $qb->getQuery()->getResult();
+    }
+
+    public function getEvents(OpenMic $openMic, $limit = 5): array
     {
         $events = [];
+        $recurringEvents = [];
+        $managedEvents = $this->getUpcomingManagedEvents($openMic);
+        $filterDates = [];
+        $now = new DateTime('now', new DateTimeZone('UTC'));
 
         if ($openMic->isRecurring()) {
-            foreach ($this->getRecurringEvents($openMic) as $date ) {
+            foreach ($this->getRecurringEvents($openMic, $limit) as $date ) {
                 $event = new Event();
                 $event->setOpenMic($openMic);
                 $event->setVenue($openMic->getVenue());
                 $event->setStartTime($date);
+                $endTime = clone $date;
+                $endTime->modify('+' . $openMic->getDuration() . ' hours');
+                $event->setEndTime($endTime);
 
+                if ($endTime > $now) {
+                    $recurringEvents[] = $event;
+                }
+            }
+        }
+
+        foreach ($managedEvents as $event) {
+            $filterDates[] = $event->getStartTime()->format('Y-m-d H:i:s');
+            $events[] = $event;
+        }
+
+        foreach ($recurringEvents as $event) {
+            if (!in_array($event->getStartTime()->format('Y-m-d H:i:s'), $filterDates, true)) {
                 $events[] = $event;
             }
         }
 
-        return $events;
+        usort($events, function (Event $a, Event $b) {
+           return $a->getStartTime() <=> $b->getStartTime();
+        });
+
+        return \array_slice($events, 0, $limit);
     }
 
-    private function getRecurringEvents(OpenMic $openMic): array
+    private function getRecurringEvents(OpenMic $openMic, $limit = 5): array
     {
         $events = [];
-        $date = new \DateTime();
+        $date = new DateTime('now', new DateTimeZone('UTC'));
+        $now = new DateTime('now', new DateTimeZone('UTC'));
         $date->setTimezone($openMic->getVenue()->getAddress()->getCountry()->getTimezone());
         $startTime = $openMic->getStartTime();
         $date->setTime((int) $startTime->format('H'), (int) $startTime->format('i'));
+        $endTime = (clone $date)->modify('+' . $openMic->getDuration() . ' hours');
+
+        if ($endTime < $now) {
+            $date->modify('+1 day');
+        }
 
         switch ($openMic->getRecurrence()) {
             case 'W':
@@ -82,7 +134,7 @@ class OpenMicService extends RestService
 
                 $events[] = $date;
 
-                for ($x=0; $x < 4; $x++) {
+                for ($x=0; $x < ($limit -  1); $x++) {
                     $date = clone $date;
                     $date->modify('+1 week');
                     $events[] = $date;

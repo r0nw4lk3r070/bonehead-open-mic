@@ -12,6 +12,8 @@ use DateTimeInterface;
 use Del\Form\Field\Attributes\Field;
 use Del\Form\Traits\HasFormFields;
 use Del\Traits\HasUser;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -30,6 +32,10 @@ class OpenMic
     #[ORM\ManyToOne(targetEntity: Venue::class, cascade: ['persist'])]
     private Venue $venue;
 
+    #[ORM\OneToMany(targetEntity: Event::class, mappedBy: 'openMic')]
+    #[ORM\OrderBy(['startTime' => 'ASC'])]
+    private Collection $events;
+
     use HasUser;
     use HasURLSlug;
 
@@ -47,6 +53,11 @@ class OpenMic
 
     #[ORM\Column(type: 'integer', length: 5)]
     private int $preCheckIn = 0;
+
+    public function __construct()
+    {
+        $this->events = new ArrayCollection();
+    }
 
     public function getDescription(): string
     {
@@ -113,6 +124,26 @@ class OpenMic
         return $this->recurrence !== null;
     }
 
+    public function getEvents(): Collection
+    {
+        return $this->events;
+    }
+
+    public function setEvents(Collection $events): void
+    {
+        $this->events = $events;
+    }
+
+    public function getPreCheckIn(): int
+    {
+        return $this->preCheckIn;
+    }
+
+    public function setPreCheckIn(int $preCheckIn): void
+    {
+        $this->preCheckIn = $preCheckIn;
+    }
+
     public function toArray(): array
     {
         return [
@@ -121,6 +152,9 @@ class OpenMic
             'venue' => $this->venue->toArray(),
             'recurrence' => $this->recurrence,
             'day' => $this->day,
+            'startTime' => $this->startTime,
+            'duration' => $this->duration,
+            'preCheckIn' => $this->preCheckIn,
         ];
     }
 }

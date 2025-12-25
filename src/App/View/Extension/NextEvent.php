@@ -38,7 +38,7 @@ class NextEvent implements ExtensionInterface
         if ($nextEvent) {
             $now = new \DateTime();
             $start = $nextEvent->getStartTime();
-            $end = (clone $start)->modify('+' . $openMic->getDuration() .' hours');
+            $end = $nextEvent->getEndTime();
             $timezone = $openMic->getVenue()->getAddress()->getCountry()->getTimezone();
             $isSameDay = $start->format('Y-m-d') === $now->format('Y-m-d');
             $start->setTimezone($timezone);

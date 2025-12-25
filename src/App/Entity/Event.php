@@ -4,15 +4,35 @@ declare(strict_types=1);
 
 namespace Bone\App\Entity;
 
+use Bone\BoneDoctrine\Traits\HasId;
 use DateTime;
+use Doctrine\ORM\Mapping as ORM;
 
+#[ORM\Entity]
+#[ORM\HasLifecycleCallbacks]
 class Event
 {
+    use HasId;
+
+    #[ORM\ManyToOne(targetEntity: OpenMic::class, inversedBy: 'events')]
     private OpenMic $openMic;
+
+    #[ORM\ManyToOne(targetEntity: Venue::class)]
     private Venue $venue;
+
+    #[ORM\Column(type: 'datetime')]
     private DateTime $startTime;
+
+    #[ORM\Column(type: 'datetime')]
+    private DateTime $endTime;
+
+    #[ORM\Column(type: 'boolean')]
     private bool $cancelled = false;
+
+    #[ORM\Column(type: 'boolean')]
     private bool $placeholder = true;
+
+    #[ORM\Column(type: 'integer')]
     private int $preCheckIn = 0;
 
     public function isCancelled(): bool
@@ -73,6 +93,16 @@ class Event
     public function setPreCheckIn(int $preCheckIn): void
     {
         $this->preCheckIn = $preCheckIn;
+    }
+
+    public function getEndTime(): DateTime
+    {
+        return $this->endTime;
+    }
+
+    public function setEndTime(DateTime $endTime): void
+    {
+        $this->endTime = $endTime;
     }
 
     public function canCheckIn(): bool
