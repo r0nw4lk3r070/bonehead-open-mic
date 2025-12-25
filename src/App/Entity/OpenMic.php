@@ -18,6 +18,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
 #[ORM\HasLifecycleCallbacks]
+#[ORM\UniqueConstraint(name: 'open_mic_unique', columns: ['name', 'urlSlug'])]
 class OpenMic
 {
     use HasFormFields;

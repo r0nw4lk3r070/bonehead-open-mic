@@ -11,6 +11,7 @@ use Bone\BoneDoctrine\EntityManagerAwareInterface;
 use Bone\BoneDoctrine\Traits\HasEntityManagerTrait;
 use Bone\Controller\Controller;
 use Bone\Http\Response\HtmlResponse;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Laminas\Diactoros\Response\RedirectResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -48,13 +49,21 @@ class OpenMicAdminController extends Controller implements EntityManagerAwareInt
             $form->populate($post);
 
             if ($form->isValid()) {
-                $data = $form->getValues();
-                $openMic = $this->openMicService->createFromFormData($data, $user);
-                $this->getEntityManager()->persist($openMic);
-                $this->getEntityManager()->flush();
-                $body = $this->getView()->render('app::open-mic-created', [
-                    'urlSlug' => $openMic->getUrlSlug(),
-                ]);
+                try {
+                    $data = $form->getValues();
+                    $openMic = $this->openMicService->createFromFormData($data, $user);
+                    $this->getEntityManager()->persist($openMic);
+                    $this->getEntityManager()->flush();
+                    $body = $this->getView()->render('app::open-mic-created', [
+                        'urlSlug' => $openMic->getUrlSlug(),
+                    ]);
+                } catch (UniqueConstraintViolationException $e) {
+                    $message = [$this->getTranslator()->translate('This Open Mic already exists.'), 'danger'];
+                    $body = $this->getView()->render('app::create-open-mic', [
+                        'form' => $form->render(),
+                        'message' => $message,
+                    ]);
+                }
             } else {
                 $message = [$this->getTranslator()->translate('There were problems submitting your form'), 'danger'];
                 $body = $this->getView()->render('app::create-open-mic', [
