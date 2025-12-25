@@ -17,6 +17,12 @@ main {flex: 1;}
   background: url("../img/background.jpg") no-repeat;
   background-size: cover;
 }
+.livenowbg   {
+  background: url("../img/livenow.jpg") no-repeat ;
+  background-size: cover;
+  background-position: center bottom;
+
+}
 
 .glow {
   box-shadow:  0 0 30px rgba(255, 255, 255, 0.8);

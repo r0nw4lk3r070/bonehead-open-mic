@@ -123,11 +123,12 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
         $router->map('GET', '/open-mic/create', [OpenMicAdminController::class, 'create'])->middleware($sessionAuth);
         $router->map('POST', '/open-mic/create', [OpenMicAdminController::class, 'create'])->middleware($sessionAuth);
         $router->map('GET', '/open-mic/{slug}', [OpenMicController::class, 'openMicProfile'])->middlewares([$openMic, $optionalUser, $optionalAdmin]);
+        $router->map('GET', '/open-mic/{slug}/event/{eventId}', [OpenMicController::class, 'eventLineup'])->middlewares([$openMic]);
 
         $router->group('/open-mic/{slug}/admin', function (RouteGroup $route) {
             $route->map('GET', '/', [OpenMicAdminController::class, 'admin']);
             $route->map('GET', '/start-check-in', [OpenMicAdminController::class, 'createAndStartCheckIn']);
-            $route->map('GET', '/event/{id}/start-check-in', [OpenMicAdminController::class, 'startCheckIn']);
+            $route->map('GET', '/event/{id}/add-artist-players-list', [OpenMicAdminController::class, 'startCheckIn']);
         })->middlewares([$sessionAuth, $openMic, $openMicAdmin]);
 
         return $router;

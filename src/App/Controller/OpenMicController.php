@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace Bone\App\Controller;
 
+use Bone\App\Entity\Event;
 use Bone\App\Entity\OpenMic;
 use Bone\App\Service\OpenMicService;
 use Bone\BoneDoctrine\EntityManagerAwareInterface;
 use Bone\BoneDoctrine\Traits\HasEntityManagerTrait;
 use Bone\Controller\Controller;
+use Bone\Exception;
 use Bone\Http\Response\HtmlResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -26,13 +28,30 @@ class OpenMicController extends Controller implements EntityManagerAwareInterfac
         $openMic = $request->getAttribute(OpenMic::class);
         $user = $request->getAttribute('user');
         $admin = $request->getAttribute('admin');
+        $events = $this->openMicService->getEvents($openMic);
+        $hasLiveEvents = $this->openMicService->hasLiveEvents($events);
 
         $body = $this->getView()->render('app::open-mic-profile', [
             'openMic' => $openMic,
             'user' => $user,
             'admin' => $admin,
+            'hasLiveEvents' => $hasLiveEvents,
+            'events' => $events,
         ]);
 
         return new HtmlResponse($body);
+    }
+
+    public function eventLineup(ServerRequestInterface $request): ResponseInterface
+    {
+        $openMic = $request->getAttribute(OpenMic::class);
+        $eventId = $request->getAttribute('eventId');
+        $event = $this->entityManager->getRepository(Event::class)->find($eventId);
+
+        if (!$event) {
+            throw new Exception(Exception::GHOST_SHIP, 404);
+        }
+
+        return new HtmlResponse('details', 200, ['layout' => 'layouts::live-now']);
     }
 }

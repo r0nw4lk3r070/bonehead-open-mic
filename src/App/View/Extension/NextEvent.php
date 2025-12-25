@@ -24,9 +24,8 @@ class NextEvent implements ExtensionInterface
         $engine->registerFunction('nextEvent', [$this, 'nextEvent']);
     }
 
-    public function nextEvent(OpenMic $openMic, ?UserInterface $user, ?UserInterface $admin): string
+    public function nextEvent(OpenMic $openMic, array $events, ?UserInterface $user, ?UserInterface $admin): string
     {
-        $events = $this->openMicService->getEvents($openMic);
         $nextEvent = count($events) ? array_shift($events) : null;
         $start = null;
         $end = null;
@@ -45,7 +44,6 @@ class NextEvent implements ExtensionInterface
             $end->setTimezone($timezone);
             $isLive = $start < $now && $now < $end;
         }
-
 
         return $this->engine->render('app::next-event-ext', [
             'openMic' => $openMic,

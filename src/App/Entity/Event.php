@@ -6,6 +6,8 @@ namespace Bone\App\Entity;
 
 use Bone\BoneDoctrine\Traits\HasId;
 use DateTime;
+use Del\Entity\User;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -34,6 +36,9 @@ class Event
 
     #[ORM\Column(type: 'integer')]
     private int $preCheckIn = 0;
+
+    #[ORM\OneToMany(targetEntity: Player::class, mappedBy: 'event')]
+    private Collection $players;
 
     public function isCancelled(): bool
     {
@@ -112,8 +117,8 @@ class Event
 
         if ($isSameDay && $this->cancelled === false) {
             $checkInTime = clone $this->startTime;
+            $endTime = clone $this->endTime;
             $checkInTime->modify('-' . $this->preCheckIn . ' hours');
-            $endTime = clone $this->startTime;
             $endTime->modify('+' . $this->openMic->getDuration() . ' hours');
 
             if ($checkInTime < $now && $now < $endTime) {

@@ -4,6 +4,7 @@
 /** @var array<\Bone\App\Entity\Event> $events */
 /** @var ?\Del\Entity\UserInterface $user */
 /** @var ?\Del\Entity\UserInterface $admin */
+/** @var bool $hasLiveEvents */
 $venue = $openMic->getVenue();
 $add = $venue->getAddress();
 ?>
@@ -12,7 +13,7 @@ $add = $venue->getAddress();
         <div class="col-md-6 text-center mb20 align-content-center">
             <h1 class="bbh-bogle-regular text-xxl text-light "><?= $openMic->getName() ?></h1>
             <p class="lead text-light"><?= $openMic->getDescription() ?></p>
-            <?= $this->nextEvent($openMic, $user, $admin);?>
+            <?= $this->nextEvent($openMic, $events, $user, $admin);?>
         </div>
         <div class="col-md-6 mb20">
             <div class="p5 card shadow">

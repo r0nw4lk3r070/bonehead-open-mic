@@ -70,6 +70,7 @@ class OpenMicService extends RestService
         return $qb->getQuery()->getResult();
     }
 
+    /** @return Event[] */
     public function getEvents(OpenMic $openMic, $limit = 5): array
     {
         $events = [];
@@ -170,5 +171,18 @@ class OpenMicService extends RestService
         }
 
         return $events;
+    }
+
+    public function hasLiveEvents(array $events): bool
+    {
+        $now = new DateTime('now', new DateTimeZone('UTC'));
+
+        foreach ($events as $event) {
+            if ($event->getStartTime() < $now && $event->getEndTime() > $now) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
