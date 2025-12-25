@@ -16,6 +16,7 @@ use Bone\App\Service\VenueService;
 use Bone\App\View\Extension\GoogleMap;
 use Bone\App\View\Extension\LoginNav;
 use Bone\App\View\Extension\NextEvent;
+use Bone\App\View\Extension\UpcomingEvents;
 use Bone\Contracts\Container\EntityRegistrationInterface;
 use Bone\Controller\Init;
 use Bone\Paseto\PasetoService;
@@ -102,8 +103,9 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
         $loginNav = new LoginNav($em);
         $googleMap = new GoogleMap();
         $nextEvent = new NextEvent($openMicService);
+        $upcomingEvents = new UpcomingEvents($openMicService);
 
-        return [$loginNav, $googleMap, $nextEvent];
+        return [$loginNav, $googleMap, $nextEvent, $upcomingEvents];
     }
 
     public function addRoutes(Container $c, Router $router): Router

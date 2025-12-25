@@ -63,7 +63,7 @@ if ($event) {
             </a>
     <?php }
 
-    if ($isAdmin && !$event->isPlaceholder()) { ?>
+    if ($isAdmin && !$event->isPlaceholder() && $isSameDay) { ?>
         <a href="/open-mic/<?= $openMic->getUrlSlug() ?>/admin/event/<?= $event->getId() ?>/start-check-in" class="btn btn-info">
             <?= \Del\Icon::LOCK ?>
             <?= $this->t('Start artist check in') ?>

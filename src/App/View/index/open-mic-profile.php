@@ -32,7 +32,7 @@ $add = $venue->getAddress();
             </div>
         </div>
     </div>
-<!--    <div class="card shadow">-->
-<!--        <h2>Upcoming events</h2>-->
-<!--    </div>-->
+    <hr class="border-white">
+    <?= $this->upcomingEvents($openMic, $user, $admin); ?>
+
 </div>
