@@ -1315,16 +1315,16 @@
         },
         {
             "name": "delboy1978uk/bone-view",
-            "version": "v1.9.4",
+            "version": "v1.10.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/delboy1978uk/bone-view.git",
-                "reference": "5d4d0ada2a0030d022034820725df7065fa9bd8d"
+                "reference": "57077a4c3ed737278d3149b3ae5bcf1326d7d22a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/delboy1978uk/bone-view/zipball/5d4d0ada2a0030d022034820725df7065fa9bd8d",
-                "reference": "5d4d0ada2a0030d022034820725df7065fa9bd8d",
+                "url": "https://api.github.com/repos/delboy1978uk/bone-view/zipball/57077a4c3ed737278d3149b3ae5bcf1326d7d22a",
+                "reference": "57077a4c3ed737278d3149b3ae5bcf1326d7d22a",
                 "shasum": ""
             },
             "require": {
@@ -1360,9 +1360,9 @@
             "description": "View package for Bone Framework",
             "support": {
                 "issues": "https://github.com/delboy1978uk/bone-view/issues",
-                "source": "https://github.com/delboy1978uk/bone-view/tree/v1.9.4"
+                "source": "https://github.com/delboy1978uk/bone-view/tree/v1.10.1"
             },
-            "time": "2025-10-30T17:36:35+00:00"
+            "time": "2025-12-26T20:58:26+00:00"
         },
         {
             "name": "delboy1978uk/booty",
@@ -3344,12 +3344,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-escaper.git",
-                "reference": "a28a3859ceaf4f1e2be63346cb85ded4e86594b5"
+                "reference": "85b8aef64bc44b5fb8510ab5f903aff1a9334975"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-escaper/zipball/a28a3859ceaf4f1e2be63346cb85ded4e86594b5",
-                "reference": "a28a3859ceaf4f1e2be63346cb85ded4e86594b5",
+                "url": "https://api.github.com/repos/laminas/laminas-escaper/zipball/85b8aef64bc44b5fb8510ab5f903aff1a9334975",
+                "reference": "85b8aef64bc44b5fb8510ab5f903aff1a9334975",
                 "shasum": ""
             },
             "require": {
@@ -3361,7 +3361,7 @@
                 "zendframework/zend-escaper": "*"
             },
             "require-dev": {
-                "infection/infection": "^0.31.0",
+                "infection/infection": "^0.32.0",
                 "laminas/laminas-coding-standard": "~3.1.0",
                 "phpunit/phpunit": "^11.5.42",
                 "psalm/plugin-phpunit": "^0.19.5",
@@ -3398,7 +3398,7 @@
                     "type": "community_bridge"
                 }
             ],
-            "time": "2025-12-22T02:43:15+00:00"
+            "time": "2025-12-25T17:05:25+00:00"
         },
         {
             "name": "laminas/laminas-filter",
@@ -3973,12 +3973,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/lcobucci/clock.git",
-                "reference": "5cc4df6e9b6b15ce3cab85756a2723ea469b371c"
+                "reference": "9f76a02e96a0a71819bdf7f9e2fd37c07b655c11"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lcobucci/clock/zipball/5cc4df6e9b6b15ce3cab85756a2723ea469b371c",
-                "reference": "5cc4df6e9b6b15ce3cab85756a2723ea469b371c",
+                "url": "https://api.github.com/repos/lcobucci/clock/zipball/9f76a02e96a0a71819bdf7f9e2fd37c07b655c11",
+                "reference": "9f76a02e96a0a71819bdf7f9e2fd37c07b655c11",
                 "shasum": ""
             },
             "require": {
@@ -3989,7 +3989,7 @@
                 "psr/clock-implementation": "1.0"
             },
             "require-dev": {
-                "infection/infection": "^0.31",
+                "infection/infection": "^0.32",
                 "lcobucci/coding-standard": "^11.2.0",
                 "phpstan/extension-installer": "^1.3.1",
                 "phpstan/phpstan": "^2.0.0",
@@ -4030,7 +4030,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2025-12-19T10:46:57+00:00"
+            "time": "2025-12-25T17:06:29+00:00"
         },
         {
             "name": "lcobucci/jwt",
@@ -4111,12 +4111,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/csv.git",
-                "reference": "b092e2ae4aa3aeb8b0851c4158849252c00f6916"
+                "reference": "0c1ae88442f4f68abf8ca0be98a9cd3d8c21ae55"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/csv/zipball/b092e2ae4aa3aeb8b0851c4158849252c00f6916",
-                "reference": "b092e2ae4aa3aeb8b0851c4158849252c00f6916",
+                "url": "https://api.github.com/repos/thephpleague/csv/zipball/0c1ae88442f4f68abf8ca0be98a9cd3d8c21ae55",
+                "reference": "0c1ae88442f4f68abf8ca0be98a9cd3d8c21ae55",
                 "shasum": ""
             },
             "require": {
@@ -4126,14 +4126,14 @@
             "require-dev": {
                 "ext-dom": "*",
                 "ext-xdebug": "*",
-                "friendsofphp/php-cs-fixer": "^3.75.0",
-                "phpbench/phpbench": "^1.4.1",
-                "phpstan/phpstan": "^1.12.27",
+                "friendsofphp/php-cs-fixer": "^3.92.3",
+                "phpbench/phpbench": "^1.4.3",
+                "phpstan/phpstan": "^1.12.32",
                 "phpstan/phpstan-deprecation-rules": "^1.2.1",
                 "phpstan/phpstan-phpunit": "^1.4.2",
                 "phpstan/phpstan-strict-rules": "^1.6.2",
-                "phpunit/phpunit": "^10.5.16 || ^11.5.22 || ^12.3.6",
-                "symfony/var-dumper": "^6.4.8 || ^7.3.0"
+                "phpunit/phpunit": "^10.5.16 || ^11.5.22 || ^12.5.4",
+                "symfony/var-dumper": "^6.4.8 || ^7.4.0 || ^8.0"
             },
             "suggest": {
                 "ext-dom": "Required to use the XMLConverter and the HTMLConverter classes",
@@ -4195,7 +4195,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-11-12T21:17:31+00:00"
+            "time": "2025-12-26T20:55:15+00:00"
         },
         {
             "name": "league/event",
@@ -8720,12 +8720,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/Codeception/Codeception.git",
-                "reference": "0a3ffdbbb812019c13a6e6b01a2baa346a08962a"
+                "reference": "5dd6e63ac84541131d48b4605011da15110d5691"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Codeception/Codeception/zipball/0a3ffdbbb812019c13a6e6b01a2baa346a08962a",
-                "reference": "0a3ffdbbb812019c13a6e6b01a2baa346a08962a",
+                "url": "https://api.github.com/repos/Codeception/Codeception/zipball/5dd6e63ac84541131d48b4605011da15110d5691",
+                "reference": "5dd6e63ac84541131d48b4605011da15110d5691",
                 "shasum": ""
             },
             "require": {
@@ -8840,7 +8840,7 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2025-12-17T14:56:15+00:00"
+            "time": "2025-12-24T13:37:07+00:00"
         },
         {
             "name": "codeception/lib-asserts",
