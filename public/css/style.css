@@ -184,3 +184,26 @@ form#profile label {
 .calendar span.day {
   font-size: 2em;
 }
+
+.shadow-soft {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+
+.shadow-hard {
+  text-shadow: 4px 4px 0 #000;
+}
+
+
+.glow {
+  text-shadow: 0 0 10px #fff;
+}
+
+.neon {
+  /* Multiple shadows (neon glow) */
+  text-shadow: 0 0 5px #fff,
+  0 0 10px #fff,
+  0 0 20px #ff00ff,
+  0 0 40px #ff00ff;
+}
+

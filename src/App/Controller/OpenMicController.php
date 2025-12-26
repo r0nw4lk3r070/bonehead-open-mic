@@ -12,6 +12,8 @@ use Bone\BoneDoctrine\Traits\HasEntityManagerTrait;
 use Bone\Controller\Controller;
 use Bone\Exception;
 use Bone\Http\Response\HtmlResponse;
+use DateTime;
+use DateTimeZone;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
@@ -52,6 +54,14 @@ class OpenMicController extends Controller implements EntityManagerAwareInterfac
             throw new Exception(Exception::GHOST_SHIP, 404);
         }
 
-        return new HtmlResponse('details', 200, ['layout' => 'layouts::live-now']);
+        $now = new DateTime('now', new DateTimeZone('UTC'));
+
+        $body = $this->getView()->render('app::open-mic-event-lineup', [
+            'openMic' => $openMic,
+            'event' => $event,
+            'now' => $now
+        ]);
+
+        return new HtmlResponse($body, 200, ['layout' => 'layouts::live-now']);
     }
 }
