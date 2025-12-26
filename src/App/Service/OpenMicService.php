@@ -6,6 +6,7 @@ namespace Bone\App\Service;
 
 use Bone\Address\Service\AddressService;
 use Bone\App\Entity\Event;
+use Bone\App\Entity\FavouriteOpenMic;
 use Bone\App\Entity\OpenMic;
 use Bone\App\Entity\Venue;
 use Bone\BoneDoctrine\Service\RestService;
@@ -184,5 +185,44 @@ class OpenMicService extends RestService
         }
 
         return false;
+    }
+
+    public function addFavourite(UserInterface $user, OpenMic $openMic): FavouriteOpenMic
+    {
+        $favourite = new FavouriteOpenMic();
+        $favourite->setUser($user);
+        $favourite->setOpenMic($openMic);
+        $this->entityManager->persist($favourite);
+        $this->entityManager->flush();
+
+        return $favourite;
+    }
+
+    public function removeFavourite(UserInterface $user, OpenMic $openMic): void
+    {
+        $favourite = $this->entityManager->getRepository(FavouriteOpenMic::class)->findOneBy([
+            'user' => $user,
+            'openMic' => $openMic
+        ]);
+
+        if ($favourite) {
+            $this->entityManager->remove($favourite);
+            $this->entityManager->flush();
+        }
+    }
+
+    /** @return FavouriteOpenMic[]  */
+    public function getFavourites(UserInterface $user): array
+    {
+        return $this->entityManager->getRepository(FavouriteOpenMic::class)->findBy([
+            'user' => $user
+        ]);
+    }
+
+    public function isFavourite(UserInterface $user, OpenMic $openMic): array
+    {
+        return $this->entityManager->getRepository(FavouriteOpenMic::class)->findBy([
+            'user' => $user
+        ]);
     }
 }

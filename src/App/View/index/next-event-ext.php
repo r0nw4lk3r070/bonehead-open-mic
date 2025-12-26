@@ -50,14 +50,24 @@ if ($event) {
     </div>
 
     <?php if ($event->isPlaceholder() === false && $event->canCheckIn()) { ?>
-        <a href="/open-mic/<?= $openMic->getUrlSlug() ?>/admin/start-check-in" class="btn btn-success btn-lg">
-            <?= \Del\Icon::LIST_UL ?>
-            <?= $this->t('Get on the players list'); ?>
-        </a>
+        <?php if ($isUser) { ?>
+            <a href="/open-mic/<?= $openMic->getUrlSlug() ?>/admin/start-check-in" class="btn btn-success btn-lg">
+                <?= \Del\Icon::LIST_UL ?>
+                <?= $this->t('Get on the players list'); ?>
+            </a>
+
+        <?php } else { ?>
+            <a href="/user/login" class="btn btn-success btn-lg">
+                <?= \Del\Icon::LIST_UL ?>
+                <?= $this->t('Log in to get on the playlist'); ?>
+            </a>
+        <?php } ?>
+
         <a href="/open-mic/<?= $openMic->getUrlSlug() ?>/event/<?= $event->getId() ?>" class="btn btn-primary btn-lg">
             <?= \Del\Icon::MUSIC ?>
             <?= $this->t('Tonight\'s lineup'); ?>
         </a>
+
     <?php } else if ($isSameDay) { ?>
         <p class="lead text-light">
             <?= $this->t('No line up or artist check in is available yet.') ?>

@@ -1,5 +1,5 @@
 <?php
-/** @var \Doctrine\Common\Collections\Collection<\Bone\App\Entity\OpenMic> $favourites */
+/** @var \Bone\App\Entity\FavouriteOpenMic[] $favourites */
 /** @var \Doctrine\Common\Collections\Collection<\Bone\App\Entity\OpenMic> $organised */
 ?>
 <div class="container">
@@ -11,7 +11,12 @@
                 <?php if (\count($favourites) === 0) { ?>
                     <p class="lead text-center mt10"><?= $this->t('You have not have any favourite open mics.') ?></p>
                 <?php } else { ?>
-                <p class="lead text-center mt10">@todo view </p>
+                    <?php foreach ($organised as $openMic) { ?>
+                        <p class="lead pl5">
+                            <?= $openMic->getName()?>
+                            <a href="<?= $this->l()?>/open-mic/<?= $openMic->getUrlSlug()?>/admin" class="btn btn-primary pull-right"><?= $this->t('Admin')?></a>
+                        </p>
+                    <?php } ?>
                 <?php } ?>
             </div>
         </div>

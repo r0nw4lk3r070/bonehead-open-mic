@@ -26,12 +26,14 @@ class OpenMicAdminController extends Controller implements EntityManagerAwareInt
 
     public function index(ServerRequestInterface $request): ResponseInterface
     {
+        $user = $request->getAttribute('user');
+        $favourites = $this->openMicService->getFavourites($user);
         $organised = $this->getEntityManager()->getRepository(OpenMic::class)->findBy([
-            'user' => $request->getAttribute('user'),
+            'user' => $user,
         ]);
 
         $body = $this->getView()->render('app::my-open-mics', [
-            'favourites' => [],
+            'favourites' => $favourites,
             'organised' => $organised,
         ]);
 

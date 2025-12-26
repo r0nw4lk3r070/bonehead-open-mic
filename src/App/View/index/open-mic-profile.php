@@ -5,6 +5,7 @@
 /** @var ?\Del\Entity\UserInterface $user */
 /** @var ?\Del\Entity\UserInterface $admin */
 /** @var bool $hasLiveEvents */
+/** @var bool $isFavourite */
 $venue = $openMic->getVenue();
 $add = $venue->getAddress();
 ?>
@@ -12,6 +13,7 @@ $add = $venue->getAddress();
     <div class="row mt-5">
         <div class="col-md-6 text-center mb20 align-content-center">
             <h1 class="bbh-bogle-regular text-xxl text-light "><?= $openMic->getName() ?></h1>
+            <p class="text-gold tt" title="Add to favourites"><?= \Del\Icon::custom(\Del\Icon::STAR_O, 'fa-2x') ?></p>
             <p class="lead text-light"><?= $openMic->getDescription() ?></p>
             <?= $this->nextEvent($openMic, $events, $user, $admin);?>
         </div>
@@ -34,6 +36,9 @@ $add = $venue->getAddress();
         </div>
     </div>
     <hr class="border-white">
-    <?= $this->upcomingEvents($openMic, $user, $admin); ?>
+    <div class="d-flex flex-row-reverse bd-highlight">
+        <?= $this->upcomingEvents($openMic, $user, $admin); ?>
+    </div>
+
 
 </div>
