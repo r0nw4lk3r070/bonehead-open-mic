@@ -11,10 +11,10 @@
                 <?php if (\count($favourites) === 0) { ?>
                     <p class="lead text-center mt10"><?= $this->t('You have not have any favourite open mics.') ?></p>
                 <?php } else { ?>
-                    <?php foreach ($organised as $openMic) { ?>
+                    <?php foreach ($favourites as $favourite) { ?>
                         <p class="lead pl5">
-                            <?= $openMic->getName()?>
-                            <a href="<?= $this->l()?>/open-mic/<?= $openMic->getUrlSlug()?>/admin" class="btn btn-primary pull-right"><?= $this->t('Admin')?></a>
+                            <?= $favourite->getOpenMic()->getName()?>
+                            <a href="<?= $this->l()?>/open-mic/<?= $favourite->getOpenMic()->getUrlSlug()?>" class="btn btn-primary pull-right"><?= $this->t('View profile')?></a>
                         </p>
                     <?php } ?>
                 <?php } ?>

@@ -14,6 +14,7 @@ use Bone\Exception;
 use Bone\Http\Response\HtmlResponse;
 use DateTime;
 use DateTimeZone;
+use Laminas\Diactoros\Response\RedirectResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
@@ -32,6 +33,11 @@ class OpenMicController extends Controller implements EntityManagerAwareInterfac
         $admin = $request->getAttribute('admin');
         $events = $this->openMicService->getEvents($openMic);
         $hasLiveEvents = $this->openMicService->hasLiveEvents($events);
+        $isFavourite = false;
+
+        if ($user) {
+            $isFavourite = $this->openMicService->isFavourite($user, $openMic);
+        }
 
         $body = $this->getView()->render('app::open-mic-profile', [
             'openMic' => $openMic,
@@ -39,6 +45,7 @@ class OpenMicController extends Controller implements EntityManagerAwareInterfac
             'admin' => $admin,
             'hasLiveEvents' => $hasLiveEvents,
             'events' => $events,
+            'isFavourite' => $isFavourite,
         ]);
 
         return new HtmlResponse($body);
@@ -63,5 +70,19 @@ class OpenMicController extends Controller implements EntityManagerAwareInterfac
         ]);
 
         return new HtmlResponse($body, 200, ['layout' => 'layouts::live-now']);
+    }
+
+    public function toggleFavourite(ServerRequestInterface $request): ResponseInterface
+    {
+        $user = $request->getAttribute('user');
+        $openMic = $request->getAttribute(OpenMic::class);
+
+        if ($this->openMicService->isFavourite($user, $openMic)) {
+            $this->openMicService->removeFavourite($user, $openMic);
+        } else {
+            $this->openMicService->addFavourite($user, $openMic);
+        }
+
+        return new RedirectResponse('/open-mic/' . $openMic->getUrlSlug());
     }
 }

@@ -13,12 +13,12 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\HasLifecycleCallbacks]
 class FavouriteOpenMic
 {
-    use HasId;
-
     #[ORM\ManyToOne(targetEntity: User::class)]
+    #[ORM\Id]
     private UserInterface $user;
 
     #[ORM\ManyToOne(targetEntity: OpenMic::class,)]
+    #[ORM\Id]
     private OpenMic $openMic;
 
     public function getOpenMic(): OpenMic

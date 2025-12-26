@@ -13,7 +13,11 @@ $add = $venue->getAddress();
     <div class="row mt-5">
         <div class="col-md-6 text-center mb20 align-content-center">
             <h1 class="bbh-bogle-regular text-xxl text-light "><?= $openMic->getName() ?></h1>
-            <p class="text-gold tt" title="Add to favourites"><?= \Del\Icon::custom(\Del\Icon::STAR_O, 'fa-2x') ?></p>
+            <?php if ($user && $isFavourite) { ?>
+                <a href="/open-mic/<?= $openMic->getUrlSlug() ?>/toggle-favourite" class="text-gold tt" title="Click to remove favourite"><?= \Del\Icon::custom(\Del\Icon::STAR, 'fa-2x') ?></a>
+            <?php } else if ($user && !$isFavourite) { ?>
+                <a href="/open-mic/<?= $openMic->getUrlSlug() ?>/toggle-favourite" class="text-gold tt" title="Add to favourites"><?= \Del\Icon::custom(\Del\Icon::STAR_O, 'fa-2x') ?></a>
+            <?php } ?>
             <p class="lead text-light"><?= $openMic->getDescription() ?></p>
             <?= $this->nextEvent($openMic, $events, $user, $admin);?>
         </div>
