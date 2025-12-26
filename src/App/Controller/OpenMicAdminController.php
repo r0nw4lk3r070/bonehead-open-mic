@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bone\App\Controller;
 
+use Bone\App\Entity\Event;
 use Bone\App\Entity\OpenMic;
 use Bone\App\Form\OpenMicForm;
 use Bone\App\Service\OpenMicService;
@@ -86,11 +87,12 @@ class OpenMicAdminController extends Controller implements EntityManagerAwareInt
     public function admin(ServerRequestInterface $request): ResponseInterface
     {
         $openMic = $request->getAttribute(OpenMic::class);
-        $events = $openMic->getEvents();
+        $events = $this->openMicService->getEvents($openMic);
         $body = $this->getView()->render('app::open-mic-admin', [
             'openMic' => $openMic,
             'events' => $events,
         ]);
+
         return new HtmlResponse($body, 200, ['layout' => 'layouts::admin']);
     }
 
@@ -106,5 +108,19 @@ class OpenMicAdminController extends Controller implements EntityManagerAwareInt
         }
 
         return new RedirectResponse('/open-mic/' . $openMic->getUrlSlug());
+    }
+
+    public function manageEvent(ServerRequestInterface $request): ResponseInterface
+    {
+        $openMic  = $request->getAttribute(OpenMic::class);
+        $event  = $request->getAttribute(Event::class);
+        $players = $request->getAttribute('players');
+        $body = $this->getView()->render('app::open-mic-event-admin', [
+            'openMic' => $openMic,
+            'event' => $event,
+            'players' => $players,
+        ]);
+
+        return new HtmlResponse($body, 200, ['layout' => 'layouts::admin']);
     }
 }

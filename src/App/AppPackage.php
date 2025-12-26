@@ -6,11 +6,13 @@ use Bone\Address\Service\AddressService;
 use Bone\App\Controller\IndexController;
 use Bone\App\Controller\OpenMicAdminController;
 use Bone\App\Controller\OpenMicController;
+use Bone\App\Middleware\EventMiddleware;
 use Bone\App\Middleware\LiveNowMiddleware;
 use Bone\App\Middleware\OpenMicAdminMiddleware;
 use Bone\App\Middleware\OpenMicMiddleware;
 use Bone\App\Middleware\OptionalAdminMiddleware;
 use Bone\App\Middleware\OptionalUserMiddleware;
+use Bone\App\Middleware\PlayersMiddleware;
 use Bone\App\Service\OpenMicService;
 use Bone\App\Service\VenueService;
 use Bone\App\View\Extension\GoogleMap;
@@ -85,6 +87,18 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
 
             return new LiveNowMiddleware($em);
         });
+
+        $c[EventMiddleware::class] = $c->factory(function (Container $c) {
+            $em = $c->get(EntityManagerInterface::class);
+
+            return new EventMiddleware($em);
+        });
+
+        $c[PlayersMiddleware::class] = $c->factory(function (Container $c) {
+            $em = $c->get(EntityManagerInterface::class);
+
+            return new PlayersMiddleware($em);
+        });
     }
 
     public function addViews(): array
@@ -117,6 +131,8 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
         $optionalUser = $c->get(OptionalUserMiddleware::class);
         $optionalAdmin = $c->get(OptionalAdminMiddleware::class);
         $liveNow = $c->get(LiveNowMiddleware::class);
+        $event = $c->get(EventMiddleware::class);
+        $players = $c->get(PlayersMiddleware::class);
         $router->map('GET', '/', [IndexController::class, 'index'])->middleware($liveNow);
         $router->map('GET', '/search', [IndexController::class, 'search']);
         $router->map('GET', '/my-open-mics', [OpenMicAdminController::class, 'index'])->middleware($sessionAuth);
@@ -126,8 +142,9 @@ class AppPackage implements RegistrationInterface, RouterConfigInterface, ViewRe
         $router->map('GET', '/open-mic/{slug}/toggle-favourite', [OpenMicController::class, 'toggleFavourite'])->middlewares([$openMic, $sessionAuth]);
         $router->map('GET', '/open-mic/{slug}/event/{eventId}', [OpenMicController::class, 'eventLineup'])->middlewares([$openMic]);
 
-        $router->group('/open-mic/{slug}/admin', function (RouteGroup $route) {
+        $router->group('/open-mic/{slug}/admin', function (RouteGroup $route) use ($event, $players) {
             $route->map('GET', '/', [OpenMicAdminController::class, 'admin']);
+            $route->map('GET', '/event/{eventId}', [OpenMicAdminController::class, 'manageEvent'])->middlewares([$event, $players]);
             $route->map('GET', '/start-check-in', [OpenMicAdminController::class, 'createAndStartCheckIn']);
         })->middlewares([$sessionAuth, $openMic, $openMicAdmin]);
 
