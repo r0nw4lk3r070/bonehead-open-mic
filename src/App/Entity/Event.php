@@ -113,9 +113,9 @@ class Event
     public function canCheckIn(): bool
     {
         $now = new DateTime();
-        $isSameDay = $now->format('Y-m-d') === $this->startTime->format('Y-m-d');
+        $isWithinCheckinTimeframe= $now >= $this->startTime && $now <= $this->endTime;
 
-        if ($isSameDay && $this->cancelled === false) {
+        if ($isWithinCheckinTimeframe && $this->cancelled === false) {
             $checkInTime = clone $this->startTime;
             $endTime = clone $this->endTime;
             $checkInTime->modify('-' . $this->preCheckIn . ' hours');

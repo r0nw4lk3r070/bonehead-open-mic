@@ -13,6 +13,7 @@ if ($event) {
 <div>
     <h3 class="bbh-bogle-regular text-light "><?= $this->t('Next Event') ?></h3>
     <div class="d-flex bd-highlight">
+
         <div class="p-2 flex-shrink-1 bd-highlight justify-content-center align-content-center">
             <div class="calendar">
                 <div class="calendar-top">
@@ -21,6 +22,7 @@ if ($event) {
                 <span class="day"><?= $event->getStartTime()->format('j') ?></span>
             </div>
         </div>
+
         <div class="p-2 w-100 bd-highlight text-light text-center">
             <?php
 
@@ -46,6 +48,7 @@ if ($event) {
             <?php } ?>
         </div>
     </div>
+
     <?php if ($event->isPlaceholder() === false && $event->canCheckIn()) { ?>
         <a href="/open-mic/<?= $openMic->getUrlSlug() ?>/admin/start-check-in" class="btn btn-success btn-lg">
             <?= \Del\Icon::LIST_UL ?>
