@@ -9,6 +9,7 @@ use Bone\BoneDoctrine\Traits\HasId;
 use Bone\BoneDoctrine\Traits\HasName;
 use Bone\BoneDoctrine\Traits\HasURLSlug;
 use DateTimeInterface;
+use DateTimeZone;
 use Del\Form\Field\Attributes\Field;
 use Del\Form\Traits\HasFormFields;
 use Del\Traits\HasUser;
@@ -21,6 +22,12 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\UniqueConstraint(name: 'open_mic_unique', columns: ['name', 'urlSlug'])]
 class OpenMic
 {
+    const RECURRENCE = [
+        'W' => 'Every week on %s at %s',
+        'F' => 'Every fortnight on %s at %s',
+        'M' => 'Every month on the %s at %s',
+    ];
+
     use HasFormFields;
     use HasId;
     use HasName;
@@ -143,6 +150,17 @@ class OpenMic
     public function setPreCheckIn(int $preCheckIn): void
     {
         $this->preCheckIn = $preCheckIn;
+    }
+
+    /**
+     *@todo monthly etc
+     */
+    public function getRecurrenceDescription(): string
+    {
+        $start = $this->getStartTime();
+        $start->setTimezone($this->getVenue()->getAddress()->getCountry()->getTimezone());
+
+        return \sprintf(self::RECURRENCE[$this->recurrence], $this->day, $start->format('H:i T'));
     }
 
     public function toArray(): array
