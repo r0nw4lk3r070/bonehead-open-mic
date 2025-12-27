@@ -13,3 +13,9 @@ c3tmp/*
 tests/_output/*
 public/docs
 public/bone-user
+data/db.sqlite
+data/keys/
+data/cache/
+composer-setup.php
+composer.phar
+migrations.php
